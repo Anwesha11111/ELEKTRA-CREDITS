@@ -3,7 +3,7 @@
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronRight, Lock, Search } from "lucide-react";
+import { ChevronRight, Lock, Search, Trophy } from "lucide-react";
 import { useElektraStore } from "@/store/useElektraStore";
 import { getRoleLabel } from "@/lib/rbac";
 import { StatusBadge } from "@/components/ui/StatusBadge";
@@ -166,16 +166,21 @@ export function LoginView() {
                 Track tasks, review engineering evidence, and manage an immutable Skill Credits
                 ledger across 93+ Team Elektra members.
               </p>
-              <div className="flex flex-wrap items-center gap-4 pt-1">
+              <div className="flex flex-wrap items-center gap-3 pt-1">
                 <a
                   href="#auth-panel"
-                  className="rounded-md bg-white px-4 py-2 text-xs font-medium text-black hover:bg-zinc-200 transition"
+                  className="rounded-md bg-white px-4 py-2.5 text-xs font-medium text-black hover:bg-zinc-200 transition"
                 >
                   Open workspace
                 </a>
-                <span className="inline-flex items-center gap-1 text-xs text-zinc-400">
-                  Invite-only club directory <ChevronRight className="h-3.5 w-3.5 text-zinc-500" />
-                </span>
+                <Link
+                  href="/leaderboard"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-[#121216] px-4 py-2.5 text-xs font-medium text-white hover:border-elektra-purple/60 hover:bg-[#17171D] transition"
+                >
+                  <Trophy className="h-3.5 w-3.5 text-purple-400" />
+                  <span>View Leaderboard (No sign-in)</span>
+                  <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
+                </Link>
               </div>
             </div>
 
