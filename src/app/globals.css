@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --elektra-bg: #08080a;
+  --elektra-surface: #101013;
+  --elektra-border: rgba(255, 255, 255, 0.08);
+  --elektra-purple: #6d28d9;
+  --elektra-purple-bright: #7c3aed;
+}
+
+html,
+body {
+  background-color: #08080a;
+  color: #f4f4f5;
+  color-scheme: dark;
+  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #08080a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.14);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.24);
+}
+
+@layer utilities {
+  .elektra-glass {
+    background-color: #101013;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+  }
+
+  .elektra-glass-hover {
+    background-color: #101013;
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    transition: border-color 150ms ease, background-color 150ms ease;
+  }
+
+  .elektra-glass-hover:hover {
+    border-color: rgba(255, 255, 255, 0.16);
+    background-color: #141418;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
