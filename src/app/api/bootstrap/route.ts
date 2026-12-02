@@ -240,7 +240,9 @@ export async function GET() {
     const categories: CreditCategory[] = (catRows || []) as CreditCategory[];
     const rawTransactions: CreditTransaction[] = (txRows || []) as CreditTransaction[];
     const transactions: CreditTransaction[] = !currentMember
-      ? []
+      ? rawTransactions
+          .filter((t) => t.status === "approved")
+          .map((t) => ({ ...t, reason: "", evidence_url: null }))
       : canViewAllCredits
         ? rawTransactions
         : rawTransactions

@@ -1,8 +1,10 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
+import Link from "next/link";
 import { ArrowDown, ArrowUp, Crown, Medal, Minus, Search, Trophy } from "lucide-react";
 import { AppShell } from "@/components/layout/AppShell";
+import { ElektraLogo } from "@/components/ui/ElektraLogo";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import { useElektraStore } from "@/store/useElektraStore";
 import { computeLeaderboard, LeaderboardMode } from "@/lib/ledger";
@@ -35,7 +37,10 @@ function LeaderboardView() {
   }, [members, transactions, mode, verticalId, projectId, query]);
 
   const myEntry = entries.find((e) => e.member.id === currentMemberId);
-  const topThree = entries.slice(0, 3);
+  const topThree = [0, 1, 2].map((idx) => {
+    const candidate = entries[idx];
+    return candidate && candidate.score > 0 ? candidate : null;
+  });
 
   return (
     <div className="space-y-6">
@@ -121,60 +126,82 @@ function LeaderboardView() {
       </div>
 
       {/* Top 3 Podium */}
-      {topThree.length > 0 && (
-        <div className="grid gap-4 md:grid-cols-3">
-          {topThree.map((entry, idx) => {
-            const vert = verticals.find((v) => v.id === entry.member.primary_vertical_id);
-            const isFirst = idx === 0;
+      <div className="grid gap-4 md:grid-cols-3">
+        {topThree.map((entry, idx) => {
+          const isFirst = idx === 0;
+          if (!entry) {
             return (
               <div
-                key={entry.member.id}
-                className={`rounded-lg p-5 border transition ${
-                  isFirst
-                    ? "bg-[#14141B] border-elektra-purple/60"
-                    : "elektra-glass"
-                }`}
+                key={`empty-podium-${idx}`}
+                className="elektra-glass rounded-lg p-5 border border-dashed border-[#22222A] flex flex-col justify-between min-h-[148px]"
               >
                 <div className="flex items-center justify-between">
-                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white tabular-nums">
+                  <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-zinc-500 tabular-nums">
                     {isFirst ? (
-                      <Crown className="h-4 w-4 text-amber-400" />
+                      <Crown className="h-4 w-4 text-zinc-600" />
                     ) : (
-                      <Medal className="h-4 w-4 text-purple-400" />
+                      <Medal className="h-4 w-4 text-zinc-600" />
                     )}
-                    #{entry.rank}
+                    #{idx + 1}
                   </span>
-                  <StatusBadge label={entry.member.designation} tone="neutral" />
+                  <StatusBadge label="Unclaimed" tone="neutral" />
                 </div>
-
-                <div className="mt-4 flex items-center gap-3">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-md bg-elektra-purple/20 border border-elektra-purple/40 text-xs font-semibold text-purple-200">
-                    {getInitials(entry.member.full_name)}
-                  </div>
-                  <div className="min-w-0">
-                    <p className="truncate text-sm font-semibold text-white">
-                      {entry.member.full_name}
-                    </p>
-                    <p className="truncate text-xs text-zinc-400">
-                      {entry.member.designation}
-                    </p>
-                  </div>
-                </div>
-
-                <div className="mt-4 flex items-end justify-between border-t border-[#22222A] pt-3">
-                  <div>
-                    <p className="text-[10px] uppercase tracking-wider text-zinc-400">
-                      {mode === "overall" ? "Total Credits" : `${mode} Score`}
-                    </p>
-                    <p className="text-xl font-medium tracking-[-0.02em] text-white tabular-nums">{entry.score} SC</p>
-                  </div>
-                  <p className="text-xs text-emerald-400 tabular-nums">+{entry.monthlyCredits} SC / mo</p>
+                <div className="pt-4">
+                  <p className="text-sm font-medium text-zinc-500">—</p>
+                  <p className="text-xs text-zinc-600 mt-0.5">No Skill Credits earned yet</p>
                 </div>
               </div>
             );
-          })}
-        </div>
-      )}
+          }
+
+          return (
+            <div
+              key={entry.member.id}
+              className={`rounded-lg p-5 border transition ${
+                isFirst ? "bg-[#14141B] border-elektra-purple/60" : "elektra-glass"
+              }`}
+            >
+              <div className="flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-white tabular-nums">
+                  {isFirst ? (
+                    <Crown className="h-4 w-4 text-amber-400" />
+                  ) : (
+                    <Medal className="h-4 w-4 text-purple-400" />
+                  )}
+                  #{entry.rank}
+                </span>
+                <StatusBadge label={entry.member.designation} tone="neutral" />
+              </div>
+
+              <div className="mt-4 flex items-center gap-3">
+                <div className="flex h-10 w-10 items-center justify-center rounded-md bg-elektra-purple/20 border border-elektra-purple/40 text-xs font-semibold text-purple-200">
+                  {getInitials(entry.member.full_name)}
+                </div>
+                <div className="min-w-0">
+                  <p className="truncate text-sm font-semibold text-white">
+                    {entry.member.full_name}
+                  </p>
+                  <p className="truncate text-xs text-zinc-400">{entry.member.designation}</p>
+                </div>
+              </div>
+
+              <div className="mt-4 flex items-end justify-between border-t border-[#22222A] pt-3">
+                <div>
+                  <p className="text-[10px] uppercase tracking-wider text-zinc-400">
+                    {mode === "overall" ? "Total Credits" : `${mode} Score`}
+                  </p>
+                  <p className="text-xl font-medium tracking-[-0.02em] text-white tabular-nums">
+                    {entry.score} SC
+                  </p>
+                </div>
+                <p className="text-xs text-emerald-400 tabular-nums">
+                  +{entry.monthlyCredits} SC / mo
+                </p>
+              </div>
+            </div>
+          );
+        })}
+      </div>
 
       {/* Full Leaderboard Table */}
       <div className="elektra-glass rounded-lg overflow-hidden">
@@ -251,10 +278,42 @@ function LeaderboardView() {
 }
 
 export default function LeaderboardPage() {
+  const { currentMemberId, members, syncFromSupabase } = useElektraStore();
+  const isSignedIn = Boolean(
+    currentMemberId && members.some((m) => m.id === currentMemberId)
+  );
+
+  useEffect(() => {
+    void syncFromSupabase();
+  }, [syncFromSupabase]);
+
+  if (isSignedIn) {
+    return (
+      <AppShell>
+        <LeaderboardView />
+      </AppShell>
+    );
+  }
+
   return (
-    <AppShell>
-      <LeaderboardView />
-    </AppShell>
+    <div className="min-h-screen bg-[#08080A] text-[#F4F4F5] flex flex-col">
+      <header className="border-b border-white/[0.07]">
+        <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between px-4 sm:px-6">
+          <Link href="/">
+            <ElektraLogo size="sm" />
+          </Link>
+          <Link
+            href="/"
+            className="rounded-md bg-white px-3 py-1.5 text-xs font-medium text-black hover:bg-zinc-200 transition"
+          >
+            Sign in
+          </Link>
+        </div>
+      </header>
+      <main className="mx-auto w-full max-w-[1360px] flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <LeaderboardView />
+      </main>
+    </div>
   );
 }
 

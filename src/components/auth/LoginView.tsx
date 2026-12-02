@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ChevronRight, Lock, Search } from "lucide-react";
 import { useElektraStore } from "@/store/useElektraStore";
 import { getRoleLabel } from "@/lib/rbac";
@@ -135,6 +136,9 @@ export function LoginView() {
           </div>
 
           <div className="hidden sm:flex items-center gap-6 text-xs text-zinc-400">
+            <Link href="/leaderboard" className="text-zinc-200 hover:text-white transition">
+              Leaderboard
+            </Link>
             <span>Immutable Ledger</span>
             <span>5-Tier RBAC</span>
             <span>RVCE · WIRIN</span>
