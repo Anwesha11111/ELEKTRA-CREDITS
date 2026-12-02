@@ -61,6 +61,16 @@ function CreditsLedgerView() {
   const eligibleRecipients = members.filter(
     (m) => m.id !== currentMemberId && m.status === "active"
   );
+  const [memberSearch, setMemberSearch] = useState("");
+  const filteredRecipients = useMemo(() => {
+    const q = memberSearch.trim().toLowerCase();
+    if (!q) return eligibleRecipients;
+    return eligibleRecipients.filter(
+      (m) =>
+        m.full_name.toLowerCase().includes(q) ||
+        m.member_code.toLowerCase().includes(q)
+    );
+  }, [eligibleRecipients, memberSearch]);
   const [targetMemberId, setTargetMemberId] = useState(eligibleRecipients[0]?.id ?? "");
   const [categoryId, setCategoryId] = useState(categories[0]?.id ?? "");
   const [projectId, setProjectId] = useState("");
@@ -566,17 +576,41 @@ function CreditsLedgerView() {
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
               <label className="block text-zinc-400 mb-1">Member (Self-award blocked) *</label>
+              <input
+                type="text"
+                value={memberSearch}
+                onChange={(e) => {
+                  const val = e.target.value;
+                  setMemberSearch(val);
+                  const q = val.trim().toLowerCase();
+                  const first = eligibleRecipients.find(
+                    (m) =>
+                      !q ||
+                      m.full_name.toLowerCase().includes(q) ||
+                      m.member_code.toLowerCase().includes(q)
+                  );
+                  if (first) setTargetMemberId(first.id);
+                }}
+                placeholder="Search name or ID..."
+                className="mb-1.5 w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-1.5 text-xs text-white placeholder:text-zinc-500 focus:border-elektra-purple-bright focus:outline-none"
+              />
               <select
                 required
                 value={targetMemberId}
                 onChange={(e) => setTargetMemberId(e.target.value)}
                 className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white"
               >
-                {eligibleRecipients.map((m) => (
-                  <option key={m.id} value={m.id}>
-                    {m.full_name} ({m.member_code})
+                {filteredRecipients.length === 0 ? (
+                  <option value="" disabled>
+                    No matching members
                   </option>
-                ))}
+                ) : (
+                  filteredRecipients.map((m) => (
+                    <option key={m.id} value={m.id}>
+                      {m.full_name} ({m.member_code})
+                    </option>
+                  ))
+                )}
               </select>
             </div>
 
