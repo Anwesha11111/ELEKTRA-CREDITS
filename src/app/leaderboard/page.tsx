@@ -185,7 +185,6 @@ function LeaderboardView() {
                 <th className="px-4 py-3.5">Rank</th>
                 <th className="px-4 py-3.5">Movement</th>
                 <th className="px-4 py-3.5">Member</th>
-                <th className="px-4 py-3.5">Designation</th>
                 <th className="px-4 py-3.5">Monthly SC</th>
                 <th className="px-4 py-3.5 text-right">Leaderboard Score</th>
               </tr>
@@ -235,7 +234,6 @@ function LeaderboardView() {
                       </div>
                     </td>
                     <td className="px-4 py-3 text-white">{vert?.name ?? "—"}</td>
-                    <td className="px-4 py-3 text-zinc-400">{entry.member.designation}</td>
                     <td className="px-4 py-3 font-mono text-emerald-300">
                       +{entry.monthlyCredits} SC
                     </td>
