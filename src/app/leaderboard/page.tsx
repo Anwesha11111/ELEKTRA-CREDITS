@@ -233,7 +233,6 @@ function LeaderboardView() {
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 text-white">{vert?.name ?? "—"}</td>
                     <td className="px-4 py-3 font-mono text-emerald-300">
                       +{entry.monthlyCredits} SC
                     </td>
