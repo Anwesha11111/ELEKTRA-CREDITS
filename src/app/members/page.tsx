@@ -267,7 +267,6 @@ function MembersDirectoryView() {
               <tr>
                 <th className="px-4 py-3.5">Member</th>
                 <th className="px-4 py-3.5">Member ID</th>
-                <th className="px-4 py-3.5">Vertical</th>
                 <th className="px-4 py-3.5">Designation</th>
                 {canViewPII && <th className="px-4 py-3.5">USN & Contact</th>}
                 <th className="px-4 py-3.5">Balance</th>
@@ -300,7 +299,6 @@ function MembersDirectoryView() {
                       </div>
                     </td>
                     <td className="px-4 py-3 font-mono text-purple-200">{m.member_code}</td>
-                    <td className="px-4 py-3 text-white">{vert?.name ?? "—"}</td>
                     <td className="px-4 py-3 text-zinc-400">{m.designation}</td>
                     {canViewPII && (
                       <td className="px-4 py-3">

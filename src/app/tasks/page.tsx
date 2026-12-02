@@ -276,11 +276,7 @@ function TasksView() {
                   </div>
                 </div>
 
-                <div className="grid gap-2 sm:grid-cols-4 text-[11px] text-zinc-400 border-t border-[#22222A] pt-3">
-                  <div>
-                    <span className="text-zinc-500">Vertical: </span>
-                    <span className="text-white">{vert?.name}</span>
-                  </div>
+                <div className="grid gap-2 sm:grid-cols-3 text-[11px] text-zinc-400 border-t border-[#22222A] pt-3">
                   <div>
                     <span className="text-zinc-500">Project: </span>
                     <span className="text-white">{proj?.name ?? "Club General"}</span>

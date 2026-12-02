@@ -161,8 +161,8 @@ function ClubView() {
         </div>
       </div>
 
-      {/* Technical & Non-Technical Verticals */}
-      {[
+      {/* Verticals hidden per club configuration */}
+      {false && [
         { title: "Technical Verticals", items: techVerticals },
         { title: "Non-Technical Verticals", items: nonTechVerticals },
       ].map((section) => (

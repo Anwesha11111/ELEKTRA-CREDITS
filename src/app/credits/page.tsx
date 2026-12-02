@@ -321,7 +321,7 @@ function CreditsLedgerView() {
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-semibold text-white">{recipient?.full_name ?? "—"}</p>
-                        <p className="text-[11px] text-zinc-400">{vert?.name ?? "Club"}</p>
+                        <p className="text-[11px] text-zinc-400">{recipient?.member_code ?? ""}</p>
                       </td>
                       <td className="px-4 py-3 max-w-md">
                         <p className="font-medium text-white">{tx.reason}</p>

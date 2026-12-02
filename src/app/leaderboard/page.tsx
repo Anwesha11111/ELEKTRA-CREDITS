@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, Crown, Medal, Minus, Search, Trophy } from "lucide-react";
@@ -12,7 +12,6 @@ const MODES: { id: LeaderboardMode; label: string }[] = [
   { id: "overall", label: "Overall (All-Time)" },
   { id: "monthly", label: "Monthly" },
   { id: "quarterly", label: "Quarterly" },
-  { id: "vertical", label: "Vertical-Wise" },
   { id: "project", label: "Project-Wise" },
   { id: "newcomers", label: "Newcomers" },
 ];
@@ -145,7 +144,7 @@ function LeaderboardView() {
                     )}
                     #{entry.rank}
                   </span>
-                  <StatusBadge label={vert?.name ?? "Club"} tone="neutral" />
+                  <StatusBadge label={entry.member.designation} tone="neutral" />
                 </div>
 
                 <div className="mt-4 flex items-center gap-3">
@@ -186,7 +185,6 @@ function LeaderboardView() {
                 <th className="px-4 py-3.5">Rank</th>
                 <th className="px-4 py-3.5">Movement</th>
                 <th className="px-4 py-3.5">Member</th>
-                <th className="px-4 py-3.5">Vertical</th>
                 <th className="px-4 py-3.5">Designation</th>
                 <th className="px-4 py-3.5">Monthly SC</th>
                 <th className="px-4 py-3.5 text-right">Leaderboard Score</th>

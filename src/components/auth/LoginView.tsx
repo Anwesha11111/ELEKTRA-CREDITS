@@ -137,7 +137,6 @@ export function LoginView() {
           <div className="hidden sm:flex items-center gap-6 text-xs text-zinc-400">
             <span>Immutable Ledger</span>
             <span>5-Tier RBAC</span>
-            <span>6 Verticals</span>
             <span>RVCE · WIRIN</span>
           </div>
 
@@ -161,7 +160,7 @@ export function LoginView() {
               </h1>
               <p className="max-w-xl text-sm sm:text-base text-zinc-400 leading-relaxed">
                 Track tasks, review engineering evidence, and manage an immutable Skill Credits
-                ledger across 93+ members and six specialist verticals.
+                ledger across 93+ Team Elektra members.
               </p>
               <div className="flex flex-wrap items-center gap-4 pt-1">
                 <a
@@ -193,9 +192,9 @@ export function LoginView() {
 
               <div className="divide-y divide-white/[0.05] text-xs">
                 <div className="grid grid-cols-12 px-4 py-2 text-[11px] text-zinc-500 bg-[#0B0B0E]">
-                  <span className="col-span-4">Name</span>
+                  <span className="col-span-5">Name</span>
                   <span className="col-span-3">Status</span>
-                  <span className="col-span-3">Vertical</span>
+                  <span className="col-span-2">ID</span>
                   <span className="col-span-2 text-right">Credits</span>
                 </div>
                 {previewRows.map((r, i) => (
@@ -205,14 +204,16 @@ export function LoginView() {
                       i === 0 ? "bg-white/[0.03]" : ""
                     }`}
                   >
-                    <div className="col-span-4 min-w-0 pr-2">
+                    <div className="col-span-5 min-w-0 pr-2">
                       <p className="truncate font-medium text-zinc-200">{r.name}</p>
                       <p className="font-mono text-[10px] text-zinc-500">{r.role}</p>
                     </div>
                     <div className="col-span-3">
                       <StatusBadge label={r.status} tone="green" dot />
                     </div>
-                    <div className="col-span-3 truncate text-zinc-400">{r.vertical}</div>
+                    <div className="col-span-2 truncate font-mono text-[11px] text-zinc-400">
+                      {r.code}
+                    </div>
                     <div className="col-span-2 text-right font-mono text-zinc-300 tabular-nums">
                       0 SC
                     </div>

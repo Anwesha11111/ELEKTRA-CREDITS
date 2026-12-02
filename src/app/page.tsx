@@ -196,7 +196,7 @@ function DashboardContent() {
             <p className="mt-2 text-2xl font-semibold text-white tabular-nums">
               {activeProjects.length}
             </p>
-            <p className="mt-2 text-[11px] text-zinc-400">Across {verticals.length} verticals</p>
+            <p className="mt-2 text-[11px] text-zinc-400">Ongoing club projects</p>
           </div>
         </div>
 
@@ -397,8 +397,6 @@ function DashboardContent() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between border-b border-[#1E1E26] pb-4">
         <div>
           <div className="flex flex-wrap items-center gap-2 text-xs text-zinc-400">
-            <span>{myVertical?.name ?? "Team Elektra"}</span>
-            <span>·</span>
             <span>{currentMember.designation}</span>
             <span>·</span>
             <span className="font-mono">{currentMember.member_code}</span>
