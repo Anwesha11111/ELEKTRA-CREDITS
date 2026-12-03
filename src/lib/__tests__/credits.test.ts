@@ -53,11 +53,12 @@ describe("validateBulkAward", () => {
 });
 
 describe("resolveAwardStatus", () => {
-  it("gates non-founders strictly above threshold", () => {
+  it("approves founders immediately and gates all non-founders", () => {
     expect(resolveAwardStatus(51, 2, 50)).toBe("pending_approval");
-    expect(resolveAwardStatus(50, 2, 50)).toBe("approved");
+    expect(resolveAwardStatus(50, 2, 50)).toBe("pending_approval");
+    expect(resolveAwardStatus(10, 3, 50)).toBe("pending_approval");
     expect(resolveAwardStatus(500, 1, 50)).toBe("approved");
-    expect(resolveAwardStatus(10, 3, 50)).toBe("approved");
+    expect(resolveAwardStatus(10, 1, 50)).toBe("approved");
   });
 });
 

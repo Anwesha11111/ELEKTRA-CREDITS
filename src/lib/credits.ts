@@ -43,16 +43,15 @@ export function validateBulkAward(
 }
 
 /**
- * Founders (role_level 1) are never gated. Non-founders need founder approval
- * when amount is strictly above threshold.
+ * Founders (role_level 1) are approved immediately. Non-founders (core team / club head)
+ * always require founder approval.
  */
 export function resolveAwardStatus(
-  amount: number,
+  _amount: number,
   actorRoleLevel: number,
-  threshold: number
+  _threshold: number
 ): "approved" | "pending_approval" {
-  if (actorRoleLevel === 1) return "approved";
-  return amount > threshold ? "pending_approval" : "approved";
+  return actorRoleLevel === 1 ? "approved" : "pending_approval";
 }
 
 /**

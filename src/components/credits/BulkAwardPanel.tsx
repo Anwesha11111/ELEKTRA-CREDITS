@@ -254,8 +254,7 @@ export function BulkAwardPanel() {
 
         {needsFounderApproval && (
           <p className="rounded-xl border border-ek-amber/30 bg-ek-amber/10 px-3 py-2 text-xs text-ek-amber">
-            Awards above {settings.founderApprovalThreshold} SC need founder
-            approval. These will be pending.
+            Core team awards require founder approval. These will be pending.
           </p>
         )}
 
