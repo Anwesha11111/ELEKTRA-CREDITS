@@ -176,10 +176,10 @@ function MembersDirectoryView() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-medium tracking-[-0.02em] text-white flex items-center gap-2">
-            <Users className="h-6 w-6 text-purple-400" />
+            <Users className="h-6 w-6 text-ek-violet-light" />
             Member Database & Directory
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-ek-muted">
             {members.length} registered Team Elektra members.{" "}
             {!canViewPII && "USNs and phone numbers are privacy-masked for standard member views."}
           </p>
@@ -188,13 +188,13 @@ function MembersDirectoryView() {
           <button
             type="button"
             onClick={handleExportCSV}
-            className="inline-flex items-center gap-1.5 rounded-md border border-[#2A2A35] bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition"
+            className="inline-flex items-center gap-1.5 rounded-md border border-ek-line bg-white/5 px-3.5 py-2 text-xs font-semibold text-white hover:bg-white/10 transition"
           >
             <Download className="h-3.5 w-3.5" /> Export XLSX
           </button>
           {canManage && (
             <>
-              <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-md border border-elektra-purple/40 bg-elektra-purple/15 px-3.5 py-2 text-xs font-semibold text-purple-200 hover:bg-elektra-purple/25 transition">
+              <label className="cursor-pointer inline-flex items-center gap-1.5 rounded-md border border-ek-violet/40 bg-ek-violet/15 px-3.5 py-2 text-xs font-semibold text-ek-violet-light hover:bg-ek-violet/25 transition">
                 <FileSpreadsheet className="h-3.5 w-3.5" /> Import CSV / Excel
                 <input
                   type="file"
@@ -206,7 +206,7 @@ function MembersDirectoryView() {
               <button
                 type="button"
                 onClick={() => setAddOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-md bg-white hover:bg-zinc-200 px-3.5 py-2 text-xs font-medium text-black transition"
+                className="inline-flex items-center gap-1.5 ek-btn px-3.5 py-2 text-xs font-medium  transition"
               >
                 <Plus className="h-3.5 w-3.5" /> Add Member
               </button>
@@ -218,18 +218,18 @@ function MembersDirectoryView() {
       {/* Filters */}
       <div className="elektra-glass rounded-lg p-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
         <div className="relative">
-          <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
+          <Search className="absolute left-3 top-2.5 h-4 w-4 text-ek-muted" />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={canViewPII ? "Search name, USN, Member ID..." : "Search name, Member ID..."}
-            className="w-full rounded-md border border-[#22222A] bg-[#09090B] pl-9 pr-3 py-2 text-xs text-white placeholder:text-zinc-500 focus:border-elektra-purple-bright focus:outline-none"
+            className="w-full rounded-md border border-ek-line bg-transparent pl-9 pr-3 py-2 text-xs text-white placeholder:text-ek-dim focus:border-ek-violet-bright focus:outline-none"
           />
         </div>
         <select
           value={verticalFilter}
           onChange={(e) => setVerticalFilter(e.target.value)}
-          className="rounded-md border border-[#22222A] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+          className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
         >
           <option value="all">All Verticals</option>
           {verticals.map((v) => (
@@ -241,7 +241,7 @@ function MembersDirectoryView() {
         <select
           value={roleFilter}
           onChange={(e) => setRoleFilter(e.target.value)}
-          className="rounded-md border border-[#22222A] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+          className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
         >
           <option value="all">All Designations / Roles</option>
           {ROLES.map((r) => (
@@ -253,7 +253,7 @@ function MembersDirectoryView() {
         <select
           value={statusFilter}
           onChange={(e) => setStatusFilter(e.target.value)}
-          className="rounded-md border border-[#22222A] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+          className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
         >
           <option value="all">All Statuses</option>
           <option value="active">Active</option>
@@ -267,7 +267,7 @@ function MembersDirectoryView() {
       <div className="elektra-glass rounded-lg overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left text-xs">
-            <thead className="border-b border-[#22222A] bg-[#0B0B0F] text-[11px] uppercase tracking-wider text-zinc-400">
+            <thead className="border-b border-ek-line bg-transparent text-[11px] uppercase tracking-wider text-ek-muted">
               <tr>
                 <th className="px-4 py-3.5">Member</th>
                 <th className="px-4 py-3.5">Member ID</th>
@@ -288,27 +288,27 @@ function MembersDirectoryView() {
                   <React.Fragment key={m.id}>
                   <tr
                     onClick={() => setSelectedMember(m)}
-                    className="cursor-pointer hover:bg-elektra-purple/10 transition"
+                    className="cursor-pointer hover:bg-ek-violet/10 transition"
                   >
                     <td className="px-4 py-3">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-elektra-purple/30 border border-elektra-purple/40 text-[11px] font-bold text-white">
+                        <div className="flex h-8 w-8 items-center justify-center rounded-full bg-ek-violet/30 border border-ek-violet/40 text-[11px] font-bold text-white">
                           {getInitials(m.full_name)}
                         </div>
                         <div>
                           <p className="font-semibold text-white">{m.full_name}</p>
-                          <p className="text-[11px] text-zinc-400">
+                          <p className="text-[11px] text-ek-muted">
                             {showPiiRow ? m.email : `Joined ${formatDate(m.joining_date)}`}
                           </p>
                         </div>
                       </div>
                     </td>
-                    <td className="px-4 py-3 font-mono text-purple-200">{m.member_code}</td>
-                    <td className="px-4 py-3 text-zinc-400">{m.designation}</td>
+                    <td className="px-4 py-3 font-mono text-ek-violet-light">{m.member_code}</td>
+                    <td className="px-4 py-3 text-ek-muted">{m.designation}</td>
                     {canViewPII && (
                       <td className="px-4 py-3">
                         <p className="font-mono text-white">{m.usn || "—"}</p>
-                        <p className="text-[11px] text-zinc-400">{m.phone || "—"}</p>
+                        <p className="text-[11px] text-ek-muted">{m.phone || "—"}</p>
                       </td>
                     )}
                     <td
@@ -388,47 +388,47 @@ function MembersDirectoryView() {
         <form onSubmit={handleAddMember} className="space-y-3.5">
           <div className="grid gap-3 sm:grid-cols-2">
             <div>
-              <label className="block text-xs text-zinc-400 mb-1">Full Name *</label>
+              <label className="block text-xs text-ek-muted mb-1">Full Name *</label>
               <input
                 required
                 value={fullName}
                 onChange={(e) => setFullName(e.target.value)}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs text-zinc-400 mb-1">Registered Email *</label>
+              <label className="block text-xs text-ek-muted mb-1">Registered Email *</label>
               <input
                 required
                 type="email"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs text-zinc-400 mb-1">USN (Private)</label>
+              <label className="block text-xs text-ek-muted mb-1">USN (Private)</label>
               <input
                 value={usn}
                 onChange={(e) => setUsn(e.target.value)}
                 placeholder="1RV24EC001"
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs text-zinc-400 mb-1">Phone (Optional)</label>
+              <label className="block text-xs text-ek-muted mb-1">Phone (Optional)</label>
               <input
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs text-zinc-400 mb-1">Assigned Vertical</label>
+              <label className="block text-xs text-ek-muted mb-1">Assigned Vertical</label>
               <select
                 value={verticalId}
                 onChange={(e) => setVerticalId(e.target.value)}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
               >
                 {verticals.map((v) => (
                   <option key={v.id} value={v.id}>
@@ -438,11 +438,11 @@ function MembersDirectoryView() {
               </select>
             </div>
             <div>
-              <label className="block text-xs text-zinc-400 mb-1">RBAC Tier</label>
+              <label className="block text-xs text-ek-muted mb-1">RBAC Tier</label>
               <select
                 value={roleSlug}
                 onChange={(e) => setRoleSlug(e.target.value as RoleSlug)}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
               >
                 {ROLES.map((r) => (
                   <option key={r.slug} value={r.slug}>
@@ -453,19 +453,19 @@ function MembersDirectoryView() {
             </div>
           </div>
           <div>
-            <label className="block text-xs text-zinc-400 mb-1">Designation</label>
+            <label className="block text-xs text-ek-muted mb-1">Designation</label>
             <input
               value={designation}
               onChange={(e) => setDesignation(e.target.value)}
-              className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+              className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
             />
           </div>
-          <label className="flex items-center gap-2 text-xs text-zinc-400">
+          <label className="flex items-center gap-2 text-xs text-ek-muted">
             <input
               type="checkbox"
               checked={isNewcomer}
               onChange={(e) => setIsNewcomer(e.target.checked)}
-              className="rounded border-white/20 bg-black accent-elektra-purple"
+              className="rounded border-white/20 bg-black accent-ek-violet"
             />
             Tag as Newcomer (eligible for Newcomers Leaderboard)
           </label>
@@ -473,13 +473,13 @@ function MembersDirectoryView() {
             <button
               type="button"
               onClick={() => setAddOpen(false)}
-              className="rounded-md border border-[#2A2A35] px-4 py-2 text-xs text-zinc-400 hover:text-white"
+              className="rounded-md border border-ek-line px-4 py-2 text-xs text-ek-muted hover:text-white"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-md bg-white hover:bg-zinc-200 px-3.5 py-2 text-xs font-medium text-black"
+              className="ek-btn px-3.5 py-2 text-xs font-medium "
             >
               Create Member Record
             </button>
@@ -496,9 +496,9 @@ function MembersDirectoryView() {
       >
         {selectedMember && (
           <div className="space-y-4 text-xs">
-            <div className="flex items-center justify-between rounded-md bg-[#09090B] p-3.5 border border-[#22222A]">
+            <div className="flex items-center justify-between rounded-md bg-transparent p-3.5 border border-ek-line">
               <div>
-                <p className="text-zinc-400">Approved Skill Credit Balance</p>
+                <p className="text-ek-muted">Approved Skill Credit Balance</p>
                 <p className="text-xl font-medium tracking-[-0.02em] text-white">
                   {computeMemberBalance(selectedMember.id, transactions).totalCredits} SC
                 </p>
@@ -511,13 +511,13 @@ function MembersDirectoryView() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="rounded-md bg-white/5 p-3">
-                <p className="text-zinc-400">Vertical</p>
+                <p className="text-ek-muted">Vertical</p>
                 <p className="mt-0.5 font-semibold text-white">
                   {verticals.find((v) => v.id === selectedMember.primary_vertical_id)?.name}
                 </p>
               </div>
               <div className="rounded-md bg-white/5 p-3">
-                <p className="text-zinc-400">Role Tier</p>
+                <p className="text-ek-muted">Role Tier</p>
                 <p className="mt-0.5 font-semibold text-white">
                   {getRoleLabel(selectedMember.role_slug)}
                 </p>
@@ -525,8 +525,8 @@ function MembersDirectoryView() {
             </div>
 
             {canViewPII || selectedMember.id === currentMember?.id ? (
-              <div className="rounded-md border border-[#262630] bg-elektra-purple/10 p-3 space-y-1">
-                <p className="text-[11px] font-semibold text-purple-200">
+              <div className="rounded-md border border-ek-line bg-ek-violet/10 p-3 space-y-1">
+                <p className="text-[11px] font-semibold text-ek-violet-light">
                   Private Identity Fields (Authorised View)
                 </p>
                 <p className="text-white">USN: {selectedMember.usn || "—"}</p>
@@ -534,14 +534,14 @@ function MembersDirectoryView() {
                 <p className="text-white">Phone: {selectedMember.phone || "—"}</p>
               </div>
             ) : (
-              <div className="flex items-center gap-2 rounded-md border border-[#22222A] bg-[#0B0B0F] p-3 text-zinc-400">
+              <div className="flex items-center gap-2 rounded-md border border-ek-line bg-transparent p-3 text-ek-muted">
                 <Lock className="h-4 w-4" />
                 <span>USN, email, and phone are masked for member privacy.</span>
               </div>
             )}
 
             {canManage && (
-              <div className="border-t border-[#22222A] pt-3 space-y-2">
+              <div className="border-t border-ek-line pt-3 space-y-2">
                 <p className="font-semibold text-white">Admin Quick Updates</p>
                 <div className="grid grid-cols-2 gap-2">
                   <select
@@ -551,7 +551,7 @@ function MembersDirectoryView() {
                       setSelectedMember({ ...selectedMember, primary_vertical_id: e.target.value });
                       toast.success("Vertical updated and logged.");
                     }}
-                    className="rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white"
+                    className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white"
                   >
                     {verticals.map((v) => (
                       <option key={v.id} value={v.id}>
@@ -567,7 +567,7 @@ function MembersDirectoryView() {
                       setSelectedMember({ ...selectedMember, status: st });
                       toast.success(`Status updated to ${st}.`);
                     }}
-                    className="rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white"
+                    className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white"
                   >
                     <option value="active">Active</option>
                     <option value="inactive">Inactive</option>

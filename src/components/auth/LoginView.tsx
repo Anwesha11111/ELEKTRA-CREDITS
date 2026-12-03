@@ -122,7 +122,7 @@ export function LoginView() {
   ];
 
   return (
-    <div className="min-h-screen bg-[#08080A] text-[#F4F4F5] flex flex-col">
+    <div className="min-h-screen bg-transparent text-ek-text flex flex-col">
       {/* Minimal Top Bar */}
       <header className="border-b border-white/[0.07]">
         <div className="mx-auto flex h-14 max-w-6xl items-center justify-between px-4 sm:px-6">
@@ -135,7 +135,7 @@ export function LoginView() {
             </span>
           </div>
 
-          <div className="hidden sm:flex items-center gap-6 text-xs text-zinc-400">
+          <div className="hidden sm:flex items-center gap-6 text-xs text-ek-muted">
             <Link href="/leaderboard" className="text-zinc-200 hover:text-white transition">
               Leaderboard
             </Link>
@@ -162,7 +162,7 @@ export function LoginView() {
               <h1 className="text-3xl sm:text-5xl font-medium tracking-[-0.03em] text-white leading-[1.08]">
                 Contribution intelligence for Team Elektra.
               </h1>
-              <p className="max-w-xl text-sm sm:text-base text-zinc-400 leading-relaxed">
+              <p className="max-w-xl text-sm sm:text-base text-ek-muted leading-relaxed">
                 Track tasks, review engineering evidence, and manage an immutable Skill Credits
                 ledger across 93+ Team Elektra members.
               </p>
@@ -175,32 +175,32 @@ export function LoginView() {
                 </a>
                 <Link
                   href="/leaderboard"
-                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-[#121216] px-4 py-2.5 text-xs font-medium text-white hover:border-elektra-purple/60 hover:bg-[#17171D] transition"
+                  className="inline-flex items-center gap-2 rounded-md border border-white/15 bg-white/[0.05] px-4 py-2.5 text-xs font-medium text-white hover:border-ek-violet/60 hover:bg-white/[0.08] transition"
                 >
-                  <Trophy className="h-3.5 w-3.5 text-purple-400" />
+                  <Trophy className="h-3.5 w-3.5 text-ek-violet-light" />
                   <span>View Leaderboard (No sign-in)</span>
-                  <ChevronRight className="h-3.5 w-3.5 text-zinc-400" />
+                  <ChevronRight className="h-3.5 w-3.5 text-ek-muted" />
                 </Link>
               </div>
             </div>
 
             {/* Framer/Linear-style Embedded Table Frame */}
-            <div className="rounded-lg border border-white/[0.08] bg-[#0E0E12] overflow-hidden">
-              <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5 bg-[#121216]">
+            <div className="rounded-lg border border-white/[0.08] bg-transparent overflow-hidden">
+              <div className="flex items-center justify-between border-b border-white/[0.07] px-4 py-2.5 bg-white/[0.05]">
                 <div className="flex items-center gap-2 text-xs text-zinc-300 font-medium">
-                  <span className="h-2 w-2 rounded-full bg-purple-500" />
+                  <span className="h-2 w-2 rounded-full bg-ek-violet" />
                   <span>Roster & Ledger</span>
                   <span className="text-zinc-600">/</span>
-                  <span className="text-zinc-500 font-mono text-[11px]">95 accounts</span>
+                  <span className="text-ek-dim font-mono text-[11px]">95 accounts</span>
                 </div>
-                <div className="flex items-center gap-1.5 rounded border border-white/[0.08] bg-[#08080A] px-2 py-1 text-[11px] text-zinc-500">
+                <div className="flex items-center gap-1.5 rounded border border-white/[0.08] bg-transparent px-2 py-1 text-[11px] text-ek-dim">
                   <Search className="h-3 w-3" />
                   <span>Filter members...</span>
                 </div>
               </div>
 
               <div className="divide-y divide-white/[0.05] text-xs">
-                <div className="grid grid-cols-12 px-4 py-2 text-[11px] text-zinc-500 bg-[#0B0B0E]">
+                <div className="grid grid-cols-12 px-4 py-2 text-[11px] text-ek-dim bg-transparent">
                   <span className="col-span-5">Name</span>
                   <span className="col-span-3">Status</span>
                   <span className="col-span-2">ID</span>
@@ -215,12 +215,12 @@ export function LoginView() {
                   >
                     <div className="col-span-5 min-w-0 pr-2">
                       <p className="truncate font-medium text-zinc-200">{r.name}</p>
-                      <p className="font-mono text-[10px] text-zinc-500">{r.role}</p>
+                      <p className="font-mono text-[10px] text-ek-dim">{r.role}</p>
                     </div>
                     <div className="col-span-3">
                       <StatusBadge label={r.status} tone="green" dot />
                     </div>
-                    <div className="col-span-2 truncate font-mono text-[11px] text-zinc-400">
+                    <div className="col-span-2 truncate font-mono text-[11px] text-ek-muted">
                       {r.code}
                     </div>
                     <div className="col-span-2 text-right font-mono text-zinc-300 tabular-nums">
@@ -234,29 +234,29 @@ export function LoginView() {
 
           {/* Right Auth / Provision Panel */}
           <div id="auth-panel" className="lg:col-span-5">
-            <div className="rounded-lg border border-white/[0.08] bg-[#101013] p-6">
+            <div className="rounded-lg border border-white/[0.08] bg-white/[0.05] p-6">
               {needsFirstFounder ? (
                 <>
                   <div className="mb-4">
                     <h2 className="text-base font-medium text-white">
                       Provision Founders & Roster
                     </h2>
-                    <p className="text-xs text-zinc-400 mt-1 leading-relaxed">
+                    <p className="text-xs text-ek-muted mt-1 leading-relaxed">
                       Set an initial temporary demo password to activate the 3 Founder accounts and
                       load all 93 members. Lakhan & Club Official will be prompted to change it on
                       first login.
                     </p>
                   </div>
 
-                  <div className="mb-4 rounded-md border border-white/[0.07] bg-[#08080A] p-3 text-[11px] text-zinc-300 space-y-1">
+                  <div className="mb-4 rounded-md border border-white/[0.07] bg-transparent p-3 text-[11px] text-zinc-300 space-y-1">
                     <p>
-                      <span className="text-zinc-500">Founder:</span> quantumcoder93@gmail.com
+                      <span className="text-ek-dim">Founder:</span> quantumcoder93@gmail.com
                     </p>
                     <p>
-                      <span className="text-zinc-500">Official:</span> team.elektra@rvce.edu.in
+                      <span className="text-ek-dim">Official:</span> team.elektra@rvce.edu.in
                     </p>
                     <p>
-                      <span className="text-zinc-500">Testing:</span> anweshamohapatra1531@gmail.com
+                      <span className="text-ek-dim">Testing:</span> anweshamohapatra1531@gmail.com
                     </p>
                   </div>
 
@@ -272,13 +272,13 @@ export function LoginView() {
                         value={demoPassword}
                         onChange={(e) => setDemoPassword(e.target.value)}
                         placeholder="Min 6 characters"
-                        className="w-full rounded-md border border-white/10 bg-[#08080A] px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-purple-500 focus:outline-none"
+                        className="w-full rounded-md border border-white/10 bg-transparent px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-ek-violet focus:outline-none"
                       />
                     </div>
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full rounded-md bg-white hover:bg-zinc-200 px-4 py-2 text-xs font-medium text-black transition disabled:opacity-60"
+                      className="w-full ek-btn px-4 py-2 text-xs font-medium  transition disabled:opacity-60"
                     >
                       {submitting ? "Provisioning..." : "Provision Accounts & Enter"}
                     </button>
@@ -289,11 +289,11 @@ export function LoginView() {
                   <div className="flex items-center justify-between mb-5">
                     <div>
                       <h2 className="text-base font-medium text-white">Sign in to workspace</h2>
-                      <p className="text-xs text-zinc-400 mt-0.5">
+                      <p className="text-xs text-ek-muted mt-0.5">
                         Invite-only member & admin authentication
                       </p>
                     </div>
-                    <Lock className="h-4 w-4 text-zinc-500" />
+                    <Lock className="h-4 w-4 text-ek-dim" />
                   </div>
 
                   <form onSubmit={handleSubmit} className="space-y-3.5">
@@ -306,7 +306,7 @@ export function LoginView() {
                         value={identifier}
                         onChange={(e) => setIdentifier(e.target.value)}
                         placeholder="quantumcoder93@gmail.com or ELK-2026-001"
-                        className="w-full rounded-md border border-white/10 bg-[#08080A] px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-purple-500 focus:outline-none"
+                        className="w-full rounded-md border border-white/10 bg-transparent px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-ek-violet focus:outline-none"
                       />
                     </div>
 
@@ -316,7 +316,7 @@ export function LoginView() {
                         <button
                           type="button"
                           onClick={() => setForgotOpen((v) => !v)}
-                          className="text-[11px] text-zinc-400 hover:text-white"
+                          className="text-[11px] text-ek-muted hover:text-white"
                         >
                           Forgot password?
                         </button>
@@ -326,7 +326,7 @@ export function LoginView() {
                         value={password}
                         onChange={(e) => setPassword(e.target.value)}
                         placeholder="••••••••••••"
-                        className="w-full rounded-md border border-white/10 bg-[#08080A] px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-purple-500 focus:outline-none"
+                        className="w-full rounded-md border border-white/10 bg-transparent px-3 py-2 text-sm text-white placeholder:text-zinc-600 focus:border-ek-violet focus:outline-none"
                       />
                     </div>
 
@@ -339,7 +339,7 @@ export function LoginView() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="w-full rounded-md bg-white hover:bg-zinc-200 px-4 py-2 text-xs font-medium text-black transition disabled:opacity-60"
+                      className="w-full ek-btn px-4 py-2 text-xs font-medium  transition disabled:opacity-60"
                     >
                       {submitting ? "Signing in..." : "Continue"}
                     </button>
@@ -347,7 +347,7 @@ export function LoginView() {
 
                   {!isLive && (
                     <div className="mt-5 border-t border-white/[0.07] pt-4">
-                      <p className="text-[11px] font-medium text-zinc-500 mb-2">
+                      <p className="text-[11px] font-medium text-ek-dim mb-2">
                         Sandbox quick-switch
                       </p>
                       <div className="space-y-1">
@@ -359,15 +359,15 @@ export function LoginView() {
                               switchDemoUser(m.id);
                               toast.success(`${m.full_name} (${getRoleLabel(m.role_slug)})`);
                             }}
-                            className="w-full flex items-center justify-between rounded-md border border-white/[0.06] bg-[#08080A] px-3 py-2 text-left hover:border-white/15 hover:bg-[#141418] transition"
+                            className="w-full flex items-center justify-between rounded-md border border-white/[0.06] bg-transparent px-3 py-2 text-left hover:border-white/15 hover:bg-white/[0.05] transition"
                           >
                             <div className="min-w-0">
                               <p className="text-xs font-medium text-zinc-200 truncate">
                                 {m.full_name}
                               </p>
-                              <p className="text-[11px] text-zinc-500 truncate">{m.email}</p>
+                              <p className="text-[11px] text-ek-dim truncate">{m.email}</p>
                             </div>
-                            <span className="font-mono text-[10px] text-zinc-400">
+                            <span className="font-mono text-[10px] text-ek-muted">
                               L0{m.role_level}
                             </span>
                           </button>

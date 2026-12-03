@@ -81,7 +81,7 @@ function LeaderboardView() {
               className={`rounded-md px-3.5 py-2 text-xs font-semibold transition ${
                 mode === m.id
                   ? "bg-white text-black"
-                  : "border border-[#22222A] bg-[#0B0B0F] text-zinc-400 hover:text-white"
+                  : "border border-ek-line bg-transparent text-ek-muted hover:text-white"
               }`}
             >
               {m.label}
@@ -91,12 +91,12 @@ function LeaderboardView() {
 
         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           <div className="relative">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-zinc-400" />
+            <Search className="absolute left-3 top-2.5 h-4 w-4 text-ek-muted" />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter member name..."
-              className="w-full rounded-md border border-[#22222A] bg-[#09090B] pl-9 pr-3 py-2 text-xs text-white focus:border-elektra-purple-bright focus:outline-none"
+              className="w-full rounded-md border border-ek-line bg-transparent pl-9 pr-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
             />
           </div>
 
@@ -104,7 +104,7 @@ function LeaderboardView() {
             <select
               value={verticalId}
               onChange={(e) => setVerticalId(e.target.value)}
-              className="rounded-md border border-[#22222A] bg-[#09090B] px-3 py-2 text-xs text-white"
+              className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white"
             >
               {verticals.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -118,7 +118,7 @@ function LeaderboardView() {
             <select
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
-              className="rounded-md border border-[#22222A] bg-[#09090B] px-3 py-2 text-xs text-white"
+              className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white"
             >
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>
@@ -196,7 +196,7 @@ export default function LeaderboardPage() {
   }
 
   return (
-    <div className="min-h-screen bg-[#08080A] text-[#F4F4F5] flex flex-col">
+    <div className="min-h-screen bg-transparent text-ek-text flex flex-col">
       <header className="border-b border-white/[0.07]">
         <div className="mx-auto flex h-14 max-w-[1360px] items-center justify-between px-4 sm:px-6">
           <Link href="/">

@@ -139,7 +139,7 @@ function CreditsLedgerView() {
           <h1 className="text-xl font-medium tracking-[-0.02em] text-white">
             {isAdminMode ? "Skill Credits Engine & Ledger" : "My Activity Points & Ledger"}
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-ek-muted">
             {isAdminMode
               ? "Balances are computed dynamically from approved ledger transactions. History is never overwritten."
               : "View your verified Skill Credits, activity history, and raise disputes if anything looks off."}
@@ -159,28 +159,28 @@ function CreditsLedgerView() {
       {/* Personal Ledger Summary */}
       <div className="grid grid-cols-2 gap-4 lg:grid-cols-4">
         <div className="elektra-glass rounded-lg p-4">
-          <p className="text-xs text-zinc-400">Your Computed Balance</p>
+          <p className="text-xs text-ek-muted">Your Computed Balance</p>
           <p className="mt-1.5 text-xl font-medium tracking-[-0.02em] text-white">
             {myBalance.totalCredits} SC
           </p>
           <p className="mt-1 text-[11px] text-emerald-300">Verified from ledger</p>
         </div>
         <div className="elektra-glass rounded-lg p-4">
-          <p className="text-xs text-zinc-400">This Month</p>
+          <p className="text-xs text-ek-muted">This Month</p>
           <p className="mt-1.5 text-xl font-medium tracking-[-0.02em] text-white">
             +{myBalance.monthlyCredits} SC
           </p>
-          <p className="mt-1 text-[11px] text-zinc-400">Quarter: {myBalance.quarterlyCredits} SC</p>
+          <p className="mt-1 text-[11px] text-ek-muted">Quarter: {myBalance.quarterlyCredits} SC</p>
         </div>
         <div className="elektra-glass rounded-lg p-4">
-          <p className="text-xs text-zinc-400">Approved Records</p>
+          <p className="text-xs text-ek-muted">Approved Records</p>
           <p className="mt-1.5 text-xl font-medium tracking-[-0.02em] text-white">
             {myBalance.approvedTxCount}
           </p>
-          <p className="mt-1 text-[11px] text-zinc-400">100% traceable</p>
+          <p className="mt-1 text-[11px] text-ek-muted">100% traceable</p>
         </div>
         <div className="elektra-glass rounded-lg p-4">
-          <p className="text-xs text-zinc-400">Open Disputes</p>
+          <p className="text-xs text-ek-muted">Open Disputes</p>
           <p className="mt-1.5 text-xl font-medium tracking-[-0.02em] text-white">
             {visibleDisputes.filter((d) => d.status === "open").length}
           </p>
@@ -190,7 +190,7 @@ function CreditsLedgerView() {
 
       {/* Tabs */}
       <div className="flex flex-wrap items-center justify-between gap-3">
-        <div className="inline-flex rounded-md border border-[#22222A] bg-[#09090B] p-1">
+        <div className="inline-flex rounded-md border border-ek-line bg-transparent p-1">
           {[
             ...(canAward ? [{ id: "award", label: "Award credits" }] : []),
             { id: "ledger", label: "Transaction ledger" },
@@ -203,7 +203,7 @@ function CreditsLedgerView() {
               className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
                 tab === t.id
                   ? "bg-white text-black"
-                  : "text-zinc-400 hover:text-white"
+                  : "text-ek-muted hover:text-white"
               }`}
             >
               {t.label}
@@ -217,7 +217,7 @@ function CreditsLedgerView() {
               <select
                 value={scope}
                 onChange={(e) => setScope(e.target.value as "mine" | "all")}
-                className="rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-1.5 text-xs text-white"
+                className="rounded-md border border-ek-line bg-transparent px-3 py-1.5 text-xs text-white"
               >
                 <option value="all">All Club Transactions</option>
                 <option value="mine">My Transactions Only</option>
@@ -226,7 +226,7 @@ function CreditsLedgerView() {
             <select
               value={typeFilter}
               onChange={(e) => setTypeFilter(e.target.value as "all" | "award" | "adjustment")}
-              className="rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-1.5 text-xs text-white"
+              className="rounded-md border border-ek-line bg-transparent px-3 py-1.5 text-xs text-white"
             >
               <option value="all">All Types</option>
               <option value="award">Awards (+)</option>
@@ -243,7 +243,7 @@ function CreditsLedgerView() {
         <div className="elektra-glass rounded-lg overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left text-xs">
-              <thead className="border-b border-[#22222A] bg-[#0B0B0F] text-[11px] uppercase tracking-wider text-zinc-400">
+              <thead className="border-b border-ek-line bg-transparent text-[11px] uppercase tracking-wider text-ek-muted">
                 <tr>
                   <th className="px-4 py-3.5">Timestamp</th>
                   <th className="px-4 py-3.5">Member</th>
@@ -263,17 +263,17 @@ function CreditsLedgerView() {
                   const vert = verticals.find((v) => v.id === tx.vertical_id);
                   return (
                     <tr key={tx.id} className="hover:bg-white/[0.02]">
-                      <td className="px-4 py-3 text-zinc-400 whitespace-nowrap">
+                      <td className="px-4 py-3 text-ek-muted whitespace-nowrap">
                         {formatDateTime(tx.created_at)}
                       </td>
                       <td className="px-4 py-3">
                         <p className="font-semibold text-white">{recipient?.full_name ?? "—"}</p>
-                        <p className="text-[11px] text-zinc-400">{recipient?.member_code ?? ""}</p>
+                        <p className="text-[11px] text-ek-muted">{recipient?.member_code ?? ""}</p>
                       </td>
                       <td className="px-4 py-3 max-w-md">
                         <p className="font-medium text-white">{tx.reason}</p>
-                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-zinc-400">
-                          {cat && <span className="text-purple-300">{cat.name}</span>}
+                        <div className="mt-0.5 flex flex-wrap items-center gap-2 text-[11px] text-ek-muted">
+                          {cat && <span className="text-ek-violet-light">{cat.name}</span>}
                           {tx.parent_transaction_id && (
                             <span className="inline-flex items-center gap-1 font-mono text-amber-300">
                               <Link2 className="h-3 w-3" /> Linked to {tx.parent_transaction_id}
@@ -289,11 +289,11 @@ function CreditsLedgerView() {
                         />
                       </td>
                       <td className="px-4 py-3 font-mono font-bold whitespace-nowrap">
-                        <span className={tx.amount >= 0 ? "text-emerald-400" : "text-red-400"}>
+                        <span className={tx.amount >= 0 ? "text-ek-lime" : "text-red-400"}>
                           {tx.amount >= 0 ? `+${tx.amount}` : tx.amount} SC
                         </span>
                       </td>
-                      <td className="px-4 py-3 text-zinc-400">{grantor?.full_name ?? "System"}</td>
+                      <td className="px-4 py-3 text-ek-muted">{grantor?.full_name ?? "System"}</td>
                       <td className="px-4 py-3">
                         <StatusBadge
                           label={tx.status.replace("_", " ")}
@@ -356,7 +356,7 @@ function CreditsLedgerView() {
       {tab === "disputes" && (
         <div className="space-y-3">
           {visibleDisputes.length === 0 ? (
-            <div className="elektra-glass rounded-lg p-8 text-center text-xs text-zinc-400">
+            <div className="elektra-glass rounded-lg p-8 text-center text-xs text-ek-muted">
               No credit disputes found.
             </div>
           ) : (
@@ -370,7 +370,7 @@ function CreditsLedgerView() {
                       <p className="text-sm font-semibold text-white">
                         {member?.full_name} · Dispute #{d.id}
                       </p>
-                      <p className="text-[11px] text-zinc-400">
+                      <p className="text-[11px] text-ek-muted">
                         Raised {formatDateTime(d.created_at)}
                         {linkedTx ? ` · Linked Tx: ${linkedTx.amount} SC (${linkedTx.reason})` : ""}
                       </p>
@@ -388,7 +388,7 @@ function CreditsLedgerView() {
                   </div>
                   <p className="text-xs text-zinc-200">{d.reason}</p>
                   {d.resolution_notes && (
-                    <div className="rounded-md border border-[#22222A] bg-[#0B0B0F] p-3 text-xs text-zinc-400">
+                    <div className="rounded-md border border-ek-line bg-transparent p-3 text-xs text-ek-muted">
                       <span className="font-semibold text-white">Resolution: </span>
                       {d.resolution_notes}
                     </div>
@@ -401,7 +401,7 @@ function CreditsLedgerView() {
                         setResolveNotes("");
                         setRestoreAmount(linkedTx && linkedTx.amount < 0 ? Math.abs(linkedTx.amount) : 10);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-md bg-white hover:bg-zinc-200 px-3 py-1.5 text-xs font-medium text-black"
+                      className="inline-flex items-center gap-1.5 ek-btn px-3 py-1.5 text-xs font-medium "
                     >
                       <ShieldCheck className="h-3.5 w-3.5" /> Review & Resolve
                     </button>
@@ -429,11 +429,11 @@ function CreditsLedgerView() {
                 <p className="font-semibold text-white">
                   Original: +{adjustTargetTx.amount} SC ({adjustTargetTx.id})
                 </p>
-                <p className="text-zinc-400 mt-0.5">{adjustTargetTx.reason}</p>
+                <p className="text-ek-muted mt-0.5">{adjustTargetTx.reason}</p>
               </div>
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Deduction Magnitude (SC) *</label>
+              <label className="block text-ek-muted mb-1">Deduction Magnitude (SC) *</label>
               <input
                 type="number"
                 min={1}
@@ -441,11 +441,11 @@ function CreditsLedgerView() {
                 required
                 value={adjustAmount}
                 onChange={(e) => setAdjustAmount(Number(e.target.value))}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 font-mono text-white"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 font-mono text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Correction Reason *</label>
+              <label className="block text-ek-muted mb-1">Correction Reason *</label>
               <textarea
                 required
                 minLength={5}
@@ -453,14 +453,14 @@ function CreditsLedgerView() {
                 value={adjustReason}
                 onChange={(e) => setAdjustReason(e.target.value)}
                 placeholder="Reason for reversal or deduction (member will be notified)..."
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-white"
               />
             </div>
             <div className="flex justify-end gap-2">
               <button
                 type="button"
                 onClick={() => setAdjustTargetTx(null)}
-                className="rounded-md border border-[#2A2A35] px-4 py-2 text-zinc-400"
+                className="rounded-md border border-ek-line px-4 py-2 text-ek-muted"
               >
                 Cancel
               </button>
@@ -484,13 +484,13 @@ function CreditsLedgerView() {
       >
         <form onSubmit={handleDisputeSubmit} className="space-y-4 text-xs">
           <div>
-            <label className="block text-zinc-400 mb-1">
+            <label className="block text-ek-muted mb-1">
               Related Transaction (Optional — leave blank for missing credit)
             </label>
             <select
               value={disputeTxId}
               onChange={(e) => setDisputeTxId(e.target.value)}
-              className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white"
+              className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-white"
             >
               <option value="">Missing / Unrecorded Contribution</option>
               {transactions
@@ -503,36 +503,36 @@ function CreditsLedgerView() {
             </select>
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Dispute Explanation *</label>
+            <label className="block text-ek-muted mb-1">Dispute Explanation *</label>
             <textarea
               required
               minLength={5}
               rows={3}
               value={disputeReason}
               onChange={(e) => setDisputeReason(e.target.value)}
-              className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white"
+              className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-white"
             />
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Supporting Evidence Link</label>
+            <label className="block text-ek-muted mb-1">Supporting Evidence Link</label>
             <input
               value={disputeEvidence}
               onChange={(e) => setDisputeEvidence(e.target.value)}
               placeholder="GitHub commit, lab log, photo link..."
-              className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white"
+              className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-white"
             />
           </div>
           <div className="flex justify-end gap-2">
             <button
               type="button"
               onClick={() => setDisputeOpen(false)}
-              className="rounded-md border border-[#2A2A35] px-4 py-2 text-zinc-400"
+              className="rounded-md border border-ek-line px-4 py-2 text-ek-muted"
             >
               Cancel
             </button>
             <button
               type="submit"
-              className="rounded-md bg-white hover:bg-zinc-200 px-3.5 py-2 font-medium text-black"
+              className="ek-btn px-3.5 py-2 font-medium "
             >
               Submit Dispute
             </button>
@@ -549,7 +549,7 @@ function CreditsLedgerView() {
         {resolvingDisputeId && (
           <div className="space-y-4 text-xs">
             <div>
-              <label className="block text-zinc-400 mb-1">
+              <label className="block text-ek-muted mb-1">
                 Credit Restoration Amount (if approving, SC)
               </label>
               <input
@@ -557,17 +557,17 @@ function CreditsLedgerView() {
                 min={0}
                 value={restoreAmount}
                 onChange={(e) => setRestoreAmount(Number(e.target.value))}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 font-mono text-white"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 font-mono text-white"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">Resolution Notes *</label>
+              <label className="block text-ek-muted mb-1">Resolution Notes *</label>
               <textarea
                 rows={3}
                 value={resolveNotes}
                 onChange={(e) => setResolveNotes(e.target.value)}
                 placeholder="Document findings from evidence verification..."
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-white"
               />
             </div>
             <div className="flex justify-end gap-2">

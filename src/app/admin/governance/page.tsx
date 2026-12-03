@@ -80,10 +80,10 @@ function GovernanceView() {
       <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-medium tracking-[-0.02em] text-white flex items-center gap-2">
-            <ShieldCheck className="h-6 w-6 text-purple-400" />
+            <ShieldCheck className="h-6 w-6 text-ek-violet-light" />
             Governance, RBAC & Audit Logs
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-ek-muted">
             Configure per-admin permissions, inspect immutable audit trails, and manage club settings.
           </p>
         </div>
@@ -99,7 +99,7 @@ function GovernanceView() {
       </div>
 
       {/* Tabs */}
-      <div className="inline-flex rounded-md border border-[#22222A] bg-[#09090B] p-1">
+      <div className="inline-flex rounded-md border border-ek-line bg-transparent p-1">
         {[
           { id: "rbac", label: "Per-Admin Permissions", icon: ShieldCheck },
           { id: "audit", label: `Audit Logs (${auditLogs.length})`, icon: History },
@@ -112,7 +112,7 @@ function GovernanceView() {
             className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
               tab === t.id
                 ? "bg-white text-black"
-                : "text-zinc-400 hover:text-white"
+                : "text-ek-muted hover:text-white"
             }`}
           >
             {t.label}
@@ -128,14 +128,14 @@ function GovernanceView() {
               <h2 className="text-sm font-semibold text-white">
                 Granular Administrator Permission Overrides
               </h2>
-              <p className="text-xs text-zinc-400">
+              <p className="text-xs text-ek-muted">
                 PRD Rule: Designation alone never grants unlimited access. Founders control each admin's exact capabilities.
               </p>
             </div>
             <select
               value={selectedAdminId}
               onChange={(e) => setSelectedAdminId(e.target.value)}
-              className="rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white"
+              className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white"
             >
               {adminCandidates.map((a) => (
                 <option key={a.id} value={a.id}>
@@ -161,12 +161,12 @@ function GovernanceView() {
                     <div>
                       <div className="flex items-center gap-2">
                         <span className="font-semibold text-white">{perm.name}</span>
-                        <span className="font-mono text-[10px] text-purple-300">{perm.code}</span>
+                        <span className="font-mono text-[10px] text-ek-violet-light">{perm.code}</span>
                         {typeof override === "boolean" && (
                           <StatusBadge label="Founder Override" tone="amber" dot={false} />
                         )}
                       </div>
-                      <p className="text-[11px] text-zinc-400">{perm.description}</p>
+                      <p className="text-[11px] text-ek-muted">{perm.description}</p>
                     </div>
 
                     <div className="flex items-center gap-2">
@@ -185,7 +185,7 @@ function GovernanceView() {
                               }.`
                             );
                           }}
-                          className="rounded-lg border border-[#2A2A35] bg-white/5 px-2.5 py-1 text-[11px] text-white hover:bg-white/10"
+                          className="rounded-lg border border-ek-line bg-white/5 px-2.5 py-1 text-[11px] text-white hover:bg-white/10"
                         >
                           Toggle
                         </button>
@@ -203,13 +203,13 @@ function GovernanceView() {
       {tab === "audit" && (
         <div className="elektra-glass rounded-lg overflow-hidden">
           {!canViewAudit ? (
-            <div className="p-8 text-center text-xs text-zinc-400">
+            <div className="p-8 text-center text-xs text-ek-muted">
               Only Level 01 Founders or explicitly authorised auditors can inspect audit logs.
             </div>
           ) : (
             <div className="overflow-x-auto">
               <table className="w-full text-left text-xs">
-                <thead className="border-b border-[#22222A] bg-[#0B0B0F] text-[11px] uppercase tracking-wider text-zinc-400">
+                <thead className="border-b border-ek-line bg-transparent text-[11px] uppercase tracking-wider text-ek-muted">
                   <tr>
                     <th className="px-4 py-3">Timestamp</th>
                     <th className="px-4 py-3">Actor</th>
@@ -223,7 +223,7 @@ function GovernanceView() {
                     const actor = members.find((m) => m.id === log.actor_member_id);
                     return (
                       <tr key={log.id} className="hover:bg-white/[0.02]">
-                        <td className="px-4 py-3 text-zinc-400 whitespace-nowrap">
+                        <td className="px-4 py-3 text-ek-muted whitespace-nowrap">
                           {formatDateTime(log.created_at)}
                         </td>
                         <td className="px-4 py-3 font-semibold text-white">
@@ -232,10 +232,10 @@ function GovernanceView() {
                         <td className="px-4 py-3">
                           <StatusBadge label={log.action.replace(/_/g, " ")} tone="purple" dot={false} />
                         </td>
-                        <td className="px-4 py-3 font-mono text-purple-200">
+                        <td className="px-4 py-3 font-mono text-ek-violet-light">
                           {log.entity_type}:{log.entity_id}
                         </td>
-                        <td className="px-4 py-3 font-mono text-[11px] text-zinc-400 max-w-md truncate">
+                        <td className="px-4 py-3 font-mono text-[11px] text-ek-muted max-w-md truncate">
                           {JSON.stringify(log.details)}
                         </td>
                       </tr>
@@ -256,16 +256,16 @@ function GovernanceView() {
               Application Policy Settings
             </h2>
             <div>
-              <label className="block text-zinc-400 mb-1">Club Tagline</label>
+              <label className="block text-ek-muted mb-1">Club Tagline</label>
               <input
                 disabled={!isFounder}
                 value={tagline}
                 onChange={(e) => setTagline(e.target.value)}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white disabled:opacity-60"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-white disabled:opacity-60"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">
+              <label className="block text-ek-muted mb-1">
                 Inactivity Support Flag Threshold (Days)
               </label>
               <input
@@ -275,11 +275,11 @@ function GovernanceView() {
                 disabled={!isFounder}
                 value={inactivityDays}
                 onChange={(e) => setInactivityDays(Number(e.target.value))}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 font-mono text-white disabled:opacity-60"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 font-mono text-white disabled:opacity-60"
               />
             </div>
             <div>
-              <label className="block text-zinc-400 mb-1">
+              <label className="block text-ek-muted mb-1">
                 Founder approval needed above (SC)
               </label>
               <input
@@ -288,7 +288,7 @@ function GovernanceView() {
                 disabled={!isFounder}
                 value={founderApprovalThreshold}
                 onChange={(e) => setFounderApprovalThreshold(Math.max(1, Number(e.target.value)))}
-                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 font-mono text-white disabled:opacity-60"
+                className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 font-mono text-white disabled:opacity-60"
               />
             </div>
             {isFounder && (
@@ -302,7 +302,7 @@ function GovernanceView() {
                   });
                   toast.success("Application settings saved & audited.");
                 }}
-                className="rounded-md bg-white hover:bg-zinc-200 px-3.5 py-2 font-medium text-black"
+                className="ek-btn px-3.5 py-2 font-medium "
               >
                 Save Settings
               </button>
@@ -311,16 +311,16 @@ function GovernanceView() {
 
           <div className="elektra-glass rounded-lg p-5 space-y-4 text-xs">
             <h2 className="text-sm font-semibold text-white flex items-center gap-2">
-              <Database className="h-4 w-4 text-purple-400" />
+              <Database className="h-4 w-4 text-ek-violet-light" />
               Supabase PostgreSQL & RLS Setup
             </h2>
-            <p className="text-zinc-400 leading-relaxed">
+            <p className="text-ek-muted leading-relaxed">
               The full relational PostgreSQL schema, immutable credit ledger triggers, privacy-safe
               views, and 5-tier RLS policies are ready in{" "}
-              <code className="text-purple-200">supabase/migrations/0001_initial_schema.sql</code>{" "}
-              and <code className="text-purple-200">supabase/seed.sql</code>.
+              <code className="text-ek-violet-light">supabase/migrations/0001_initial_schema.sql</code>{" "}
+              and <code className="text-ek-violet-light">supabase/seed.sql</code>.
             </p>
-            <div className="rounded-md border border-[#22222A] bg-[#09090B] p-3 font-mono text-[11px] text-zinc-300 space-y-1">
+            <div className="rounded-md border border-ek-line bg-transparent p-3 font-mono text-[11px] text-zinc-300 space-y-1">
               <p>1. Create Supabase project and run FULL_SETUP.sql</p>
               <p>2. Copy .env.example to .env.local with your Supabase URL and keys</p>
               <p>3. Disable public signups in Supabase Auth (Invite-only)</p>
@@ -328,13 +328,13 @@ function GovernanceView() {
             {isFounder && supabaseStatus.schemaReady && (
               <form
                 onSubmit={handleSetFounderDemoPassword}
-                className="rounded-md border border-[#262630] bg-[#09090B] p-3.5 space-y-2.5"
+                className="rounded-md border border-ek-line bg-transparent p-3.5 space-y-2.5"
               >
                 <p className="font-medium text-white flex items-center gap-1.5">
-                  <KeyRound className="h-3.5 w-3.5 text-purple-400" />
+                  <KeyRound className="h-3.5 w-3.5 text-ek-violet-light" />
                   Set Temporary Demo Password (Lakhan & Official Club)
                 </p>
-                <p className="text-[11px] text-zinc-400">
+                <p className="text-[11px] text-ek-muted">
                   Creates/updates Auth logins for <code className="text-zinc-200">quantumcoder93@gmail.com</code> and{" "}
                   <code className="text-zinc-200">team.elektra@rvce.edu.in</code> with forced password change on first sign-in.
                 </p>
@@ -346,12 +346,12 @@ function GovernanceView() {
                     value={founderDemoPw}
                     onChange={(e) => setFounderDemoPw(e.target.value)}
                     placeholder="Temporary demo password (min 6 chars)"
-                    className="flex-1 rounded-md border border-[#2A2A35] bg-[#111115] px-3 py-1.5 text-xs text-white"
+                    className="flex-1 rounded-md border border-ek-line bg-white/[0.05] px-3 py-1.5 text-xs text-white"
                   />
                   <button
                     type="submit"
                     disabled={provisioning}
-                    className="rounded-md bg-white hover:bg-zinc-200 px-3 py-1.5 text-xs font-medium text-black disabled:opacity-60"
+                    className="ek-btn px-3 py-1.5 text-xs font-medium  disabled:opacity-60"
                   >
                     {provisioning ? "Saving..." : "Apply"}
                   </button>
@@ -364,7 +364,7 @@ function GovernanceView() {
                 resetDemoState();
                 toast.success("Sandbox seed data restored.");
               }}
-              className="inline-flex items-center gap-1.5 rounded-md border border-[#2A2A35] bg-white/5 px-3.5 py-2 font-semibold text-white hover:bg-white/10"
+              className="inline-flex items-center gap-1.5 rounded-md border border-ek-line bg-white/5 px-3.5 py-2 font-semibold text-white hover:bg-white/10"
             >
               <RefreshCw className="h-3.5 w-3.5" /> Reset Local Sandbox Data
             </button>
