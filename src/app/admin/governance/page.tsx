@@ -40,6 +40,9 @@ function GovernanceView() {
 
   const targetAdmin = members.find((m) => m.id === selectedAdminId);
   const [inactivityDays, setInactivityDays] = useState(settings.inactivityDaysThreshold);
+  const [founderApprovalThreshold, setFounderApprovalThreshold] = useState(
+    settings.founderApprovalThreshold
+  );
   const [tagline, setTagline] = useState(settings.tagline);
   const [founderDemoPw, setFounderDemoPw] = useState("");
   const [provisioning, setProvisioning] = useState(false);
@@ -275,11 +278,28 @@ function GovernanceView() {
                 className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 font-mono text-white disabled:opacity-60"
               />
             </div>
+            <div>
+              <label className="block text-zinc-400 mb-1">
+                Founder approval needed above (SC)
+              </label>
+              <input
+                type="number"
+                min={1}
+                disabled={!isFounder}
+                value={founderApprovalThreshold}
+                onChange={(e) => setFounderApprovalThreshold(Math.max(1, Number(e.target.value)))}
+                className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 font-mono text-white disabled:opacity-60"
+              />
+            </div>
             {isFounder && (
               <button
                 type="button"
                 onClick={() => {
-                  updateSettings({ tagline, inactivityDaysThreshold: inactivityDays });
+                  updateSettings({
+                    tagline,
+                    inactivityDaysThreshold: inactivityDays,
+                    founderApprovalThreshold,
+                  });
                   toast.success("Application settings saved & audited.");
                 }}
                 className="rounded-md bg-white hover:bg-zinc-200 px-3.5 py-2 font-medium text-black"

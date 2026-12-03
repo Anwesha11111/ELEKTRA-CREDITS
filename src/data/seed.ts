@@ -348,4 +348,5 @@ export const SEED_SETTINGS: ClubIdentitySettings = {
     { label: "Instagram", url: "https://instagram.com/teamelektrarvce" },
   ],
   inactivityDaysThreshold: 30,
+  founderApprovalThreshold: 50,
 };

@@ -1,6 +1,11 @@
 "use client";
 
 import { create } from "zustand";
+import {
+  BulkAwardInput,
+  resolveAwardStatus,
+  validateBulkAward,
+} from "@/lib/credits";
 import { persist } from "zustand/middleware";
 import { toast } from "sonner";
 import {
@@ -103,6 +108,10 @@ interface ElektraState {
     reason: string;
     evidenceUrl?: string | null;
   }) => { ok: boolean; error?: string };
+
+  awardCreditsBulk: (
+    input: BulkAwardInput
+  ) => { ok: boolean; error?: string; pending?: boolean; count?: number };
 
   adjustCredits: (input: {
     memberId: string;
@@ -641,10 +650,11 @@ export const useElektraStore = create<ElektraState>()(
           return { ok: true };
         }
 
-        const cat = state.categories.find((c) => c.id === input.categoryId);
-        const needsFounderApproval =
-          Boolean(cat?.requires_founder_approval) && actor!.role_level > 1;
-        const txStatus = needsFounderApproval ? "pending_approval" : "approved";
+        const txStatus = resolveAwardStatus(
+          Math.round(input.amount),
+          actor!.role_level,
+          state.settings.founderApprovalThreshold
+        );
 
         const tx: CreditTransaction = {
           id: uid("tx"),
@@ -708,6 +718,55 @@ export const useElektraStore = create<ElektraState>()(
           ),
         });
         return { ok: true };
+      },
+
+      awardCreditsBulk: (input) => {
+        const state = get();
+        const actor = state.members.find((m) => m.id === state.currentMemberId) ?? null;
+        if (!hasPermission(actor, "credits.award", state.permissionOverrides)) {
+          return { ok: false, error: "You do not have permission to award Skill Credits." };
+        }
+
+        const check = validateBulkAward(input, actor!.id);
+        if (!check.ok) {
+          return { ok: false, error: check.error };
+        }
+
+        const status = resolveAwardStatus(
+          check.amount,
+          actor!.role_level,
+          state.settings.founderApprovalThreshold
+        );
+        const pending = status === "pending_approval";
+
+        if (state.supabaseStatus.schemaReady) {
+          void persistRemote(
+            "/api/credits",
+            "POST",
+            { action: "bulk_award", ...check },
+            state.syncFromSupabase
+          );
+          return { ok: true, pending, count: check.memberIds.length };
+        }
+
+        for (const memberId of check.memberIds) {
+          const member = state.members.find((m) => m.id === memberId);
+          if (!member || member.status !== "active") {
+            return { ok: false, error: "One or more selected members cannot receive credits." };
+          }
+          const res = get().awardCredits({
+            memberId,
+            verticalId: member.primary_vertical_id,
+            categoryId: null,
+            amount: check.amount,
+            reason: check.reason,
+          });
+          if (!res.ok) {
+            return res;
+          }
+        }
+
+        return { ok: true, pending, count: check.memberIds.length };
       },
 
       adjustCredits: (input) => {
