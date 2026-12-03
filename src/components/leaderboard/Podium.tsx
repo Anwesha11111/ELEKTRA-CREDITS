@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Crown } from "lucide-react";
 import type { LeaderboardEntry } from "@/lib/ledger";
 import { getInitials } from "@/lib/utils";
 import { ElektraEmblem } from "@/components/ui/ElektraEmblem";
@@ -20,8 +21,30 @@ function PodiumAvatar({
   sizeClass: string;
 }) {
   const isFirst = rank === 1;
+  const crownStyle =
+    rank === 2
+      ? {
+          color: "#E2E8F0",
+          fill: "rgba(226, 232, 240, 0.22)",
+          filter: "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45))",
+        }
+      : rank === 3
+        ? {
+            color: "#E09153",
+            fill: "rgba(224, 145, 83, 0.22)",
+            filter: "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.45))",
+          }
+        : null;
+
   return (
     <div className="relative flex flex-col items-center">
+      {crownStyle && (
+        <Crown
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-6 left-1/2 h-5 w-5 -translate-x-1/2"
+          style={crownStyle}
+        />
+      )}
       {isFirst && (
         <div
           aria-hidden="true"
@@ -99,6 +122,19 @@ export function Podium({ entries }: PodiumProps) {
           width={620}
           glow
           className="h-full w-full opacity-90"
+        />
+
+        {/* #1 Gold Crown on the eagle's head */}
+        <Crown
+          aria-hidden="true"
+          className="pointer-events-none absolute h-6 w-6 md:h-7 md:w-7 -translate-x-1/2 -translate-y-[88%]"
+          style={{
+            left: "50.9%",
+            top: "22.9%",
+            color: "#FACC15",
+            fill: "rgba(250, 204, 21, 0.22)",
+            filter: "drop-shadow(0 2px 6px rgba(0, 0, 0, 0.5))",
+          }}
         />
 
         {/* #1 on the eagle's chest: 50.2% left, 61.0% top */}

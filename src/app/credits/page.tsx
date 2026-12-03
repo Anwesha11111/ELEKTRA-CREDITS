@@ -200,10 +200,10 @@ function CreditsLedgerView() {
               key={t.id}
               type="button"
               onClick={() => setTab(t.id as typeof tab)}
-              className={`rounded-lg px-3.5 py-1.5 text-xs font-semibold transition ${
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition border ${
                 tab === t.id
-                  ? "bg-white text-black"
-                  : "text-ek-muted hover:text-white"
+                  ? "bg-ek-violet/40 border-ek-violet-light/40 text-ek-text"
+                  : "border-transparent text-ek-muted hover:text-ek-text"
               }`}
             >
               {t.label}

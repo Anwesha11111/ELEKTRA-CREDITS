@@ -71,17 +71,17 @@ function LeaderboardView() {
         )}
       </div>
       {/* Mode Tabs & Selectors */}
-      <div className="elektra-glass rounded-lg p-4 space-y-3">
-        <div className="flex flex-wrap gap-1.5">
+      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+        <div className="inline-flex flex-wrap items-center gap-1 rounded-2xl border border-ek-line bg-white/[0.04] p-1 backdrop-blur-md">
           {MODES.map((m) => (
             <button
               key={m.id}
               type="button"
               onClick={() => setMode(m.id)}
-              className={`rounded-md px-3.5 py-2 text-xs font-semibold transition ${
+              className={`rounded-xl px-3.5 py-1.5 text-xs font-semibold transition border ${
                 mode === m.id
-                  ? "bg-white text-black"
-                  : "border border-ek-line bg-transparent text-ek-muted hover:text-white"
+                  ? "bg-ek-violet/40 border-ek-violet-light/40 text-ek-text"
+                  : "border-transparent text-ek-muted hover:text-ek-text"
               }`}
             >
               {m.label}
@@ -89,14 +89,13 @@ function LeaderboardView() {
           ))}
         </div>
 
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-          <div className="relative">
-            <Search className="absolute left-3 top-2.5 h-4 w-4 text-ek-muted" />
+        <div className="flex flex-wrap items-center gap-2.5">
+          <div className="relative w-full sm:w-56">
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Filter member name..."
-              className="w-full rounded-md border border-ek-line bg-transparent pl-9 pr-3 py-2 text-xs text-white focus:border-ek-violet-bright focus:outline-none"
+              className="ek-input w-full px-3.5 py-2 text-xs text-ek-text placeholder:text-ek-dim"
             />
           </div>
 
@@ -104,7 +103,7 @@ function LeaderboardView() {
             <select
               value={verticalId}
               onChange={(e) => setVerticalId(e.target.value)}
-              className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white"
+              className="ek-input px-3 py-2 text-xs text-ek-text"
             >
               {verticals.map((v) => (
                 <option key={v.id} value={v.id}>
@@ -118,7 +117,7 @@ function LeaderboardView() {
             <select
               value={projectId}
               onChange={(e) => setProjectId(e.target.value)}
-              className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white"
+              className="ek-input px-3 py-2 text-xs text-ek-text"
             >
               {projects.map((p) => (
                 <option key={p.id} value={p.id}>

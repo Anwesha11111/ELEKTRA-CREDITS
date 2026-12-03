@@ -223,7 +223,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             Platform
           </p>
           {coreLinks.map((item) => {
-            const Icon = item.icon;
             const active = pathname === item.href;
             return (
               <Link
@@ -231,18 +230,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition border",
+                  "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition border",
                   active
                     ? "bg-ek-violet/30 border-ek-violet-light/35 text-ek-text"
                     : "border-transparent text-ek-muted hover:bg-white/[0.06] hover:text-ek-text"
                 )}
               >
-                <Icon
-                  className={cn(
-                    "h-4 w-4 flex-shrink-0",
-                    active ? "text-ek-violet-light" : "text-ek-dim"
-                  )}
-                />
                 {active && (
                   <span className="h-1.5 w-1.5 rounded-full bg-ek-lime shadow-[0_0_6px_#D7F15B] flex-shrink-0" />
                 )}
@@ -257,7 +250,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 Administration
               </p>
               {adminLinks.map((item) => {
-                const Icon = item.icon;
                 const active = pathname === item.href;
                 return (
                   <Link
@@ -265,18 +257,12 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition border",
+                      "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition border",
                       active
                         ? "bg-ek-violet/30 border-ek-violet-light/35 text-ek-text"
                         : "border-transparent text-ek-muted hover:bg-white/[0.06] hover:text-ek-text"
                     )}
                   >
-                    <Icon
-                      className={cn(
-                        "h-4 w-4 flex-shrink-0",
-                        active ? "text-ek-violet-light" : "text-ek-dim"
-                      )}
-                    />
                     {active && (
                       <span className="h-1.5 w-1.5 rounded-full bg-ek-lime shadow-[0_0_6px_#D7F15B] flex-shrink-0" />
                     )}
@@ -373,7 +359,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ek-line bg-ek-bg/50 px-4 backdrop-blur-md sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ek-line/60 bg-transparent px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
