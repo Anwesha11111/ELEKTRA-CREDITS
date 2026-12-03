@@ -132,17 +132,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       section: "core",
       visible: true,
     },
-    { href: "/leaderboard", label: "Leaderboards", icon: Trophy, section: "core", visible: true },
-    {
-      href: "/tasks",
-      label: isAdminMode ? "Tasks & Reviews" : "My Tasks",
-      icon: CheckSquare,
-      section: "core",
-      visible: true,
-    },
-    { href: "/projects", label: "Projects", icon: FolderKanban, section: "core", visible: true },
-    { href: "/club", label: "Club Info", icon: Building2, section: "core", visible: true },
-    { href: "/announcements", label: "Announcements", icon: Megaphone, section: "core", visible: true },
+    { href: "/leaderboard", label: "Leaderboard", icon: Trophy, section: "core", visible: true },
     { href: "/profile", label: "Profile & Badges", icon: UserCircle2, section: "core", visible: true },
     {
       href: "/members",

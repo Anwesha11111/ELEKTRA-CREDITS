@@ -122,14 +122,6 @@ function DashboardContent() {
                 Award Credits
               </Link>
             )}
-            {hasPermission(currentMember, "tasks.manage", permissionOverrides) && (
-              <Link
-                href="/tasks"
-                className="inline-flex items-center gap-1.5 rounded-md border border-[#2A2A35] bg-[#111115] hover:bg-[#18181E] px-3.5 py-2 text-xs font-medium text-zinc-200 transition"
-              >
-                Assign Task
-              </Link>
-            )}
           </div>
         </div>
 
@@ -511,68 +503,10 @@ function DashboardContent() {
             </ResponsiveContainer>
           </div>
         </div>
-
-        <div className="elektra-glass rounded-lg p-5 space-y-3">
-          <div className="flex items-center justify-between">
-            <h2 className="text-sm font-semibold text-white">Announcements</h2>
-            <Link href="/announcements" className="text-xs text-zinc-400 hover:text-white">
-              All
-            </Link>
-          </div>
-          {announcements.slice(0, 3).map((a) => (
-            <div
-              key={a.id}
-              className="rounded-md border border-[#22222A] bg-[#0B0B0F] p-3 space-y-1"
-            >
-              <div className="flex items-center justify-between gap-2">
-                <p className="text-xs font-medium text-white line-clamp-1">{a.title}</p>
-                <StatusBadge
-                  label={a.priority}
-                  tone={a.priority === "high" || a.priority === "urgent" ? "red" : "neutral"}
-                />
-              </div>
-              <p className="text-[11px] text-zinc-400 line-clamp-2">{a.description}</p>
-            </div>
-          ))}
-        </div>
       </div>
 
-      {/* Deadlines & Recent Ledger */}
-      <div className="grid gap-4 lg:grid-cols-2">
-        <div className="elektra-glass rounded-lg p-5">
-          <div className="flex items-center justify-between mb-3">
-            <h2 className="text-sm font-semibold text-white">Assigned Tasks</h2>
-            <Link href="/tasks" className="text-xs text-zinc-400 hover:text-white">
-              View all →
-            </Link>
-          </div>
-          {myPendingTasks.length === 0 ? (
-            <p className="text-xs text-zinc-500 py-6 text-center">No pending tasks.</p>
-          ) : (
-            <div className="space-y-2">
-              {myPendingTasks.map((t) => (
-                <div
-                  key={t.id}
-                  className="flex items-center justify-between rounded-md border border-[#22222A] bg-[#0B0B0F] px-3 py-2.5"
-                >
-                  <div className="min-w-0 pr-3">
-                    <p className="text-xs font-medium text-white truncate">{t.title}</p>
-                    <p className="text-[11px] text-zinc-500">
-                      Due {formatDate(t.deadline)} · {t.suggested_credits} SC
-                    </p>
-                  </div>
-                  <div className="flex items-center gap-1.5">
-                    <StatusBadge label={t.priority} tone={taskPriorityTone(t.priority)} />
-                    <StatusBadge
-                      label={t.status.replace("_", " ")}
-                      tone={taskStatusTone(t.status)}
-                    />
-                  </div>
-                </div>
-              ))}
-            </div>
-          )}
-        </div>
+      {/* Recent Ledger */}
+      <div className="grid gap-4">
 
         <div className="elektra-glass rounded-lg p-5">
           <div className="flex items-center justify-between mb-3">
