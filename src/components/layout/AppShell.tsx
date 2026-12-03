@@ -189,15 +189,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {canSeeAdmin && (
           <div className="px-3 pt-3">
-            <div className="grid grid-cols-2 rounded-md bg-[#14141A] p-0.5 border border-[#22222A]">
+            <div className="grid grid-cols-2 rounded-xl bg-white/[0.05] p-0.5 border border-ek-line">
               <button
                 type="button"
                 onClick={() => setActiveViewMode("member")}
                 className={cn(
-                  "rounded-[5px] py-1.5 text-[11px] font-medium transition",
+                  "rounded-[10px] py-1.5 text-[11px] font-medium transition border",
                   activeViewMode === "member"
-                    ? "bg-[#22222B] text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-ek-violet/55 border-ek-violet-light/45 text-ek-text"
+                    : "border-transparent text-ek-muted hover:text-ek-text"
                 )}
               >
                 Member
@@ -206,10 +206,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setActiveViewMode("admin")}
                 className={cn(
-                  "rounded-[5px] py-1.5 text-[11px] font-medium transition",
+                  "rounded-[10px] py-1.5 text-[11px] font-medium transition border",
                   activeViewMode === "admin"
-                    ? "bg-white text-black"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-ek-violet/55 border-ek-violet-light/45 text-ek-text"
+                    : "border-transparent text-ek-muted hover:text-ek-text"
                 )}
               >
                 Admin
@@ -231,18 +231,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition",
+                  "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition border",
                   active
-                    ? "bg-[#191624] text-white border-l-2 border-elektra-purple-bright"
-                    : "text-zinc-400 hover:bg-[#14141A] hover:text-zinc-100 border-l-2 border-transparent"
+                    ? "bg-ek-violet/30 border-ek-violet-light/35 text-ek-text"
+                    : "border-transparent text-ek-muted hover:bg-white/[0.06] hover:text-ek-text"
                 )}
               >
                 <Icon
                   className={cn(
                     "h-4 w-4 flex-shrink-0",
-                    active ? "text-purple-400" : "text-zinc-500"
+                    active ? "text-ek-violet-light" : "text-ek-dim"
                   )}
                 />
+                {active && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-ek-lime shadow-[0_0_6px_#D7F15B] flex-shrink-0" />
+                )}
                 <span>{item.label}</span>
               </Link>
             );
@@ -262,18 +265,21 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition",
+                      "flex items-center gap-2.5 rounded-xl px-2.5 py-2 text-[13px] font-medium transition border",
                       active
-                        ? "bg-[#191624] text-white border-l-2 border-elektra-purple-bright"
-                        : "text-zinc-400 hover:bg-[#14141A] hover:text-zinc-100 border-l-2 border-transparent"
+                        ? "bg-ek-violet/30 border-ek-violet-light/35 text-ek-text"
+                        : "border-transparent text-ek-muted hover:bg-white/[0.06] hover:text-ek-text"
                     )}
                   >
                     <Icon
                       className={cn(
                         "h-4 w-4 flex-shrink-0",
-                        active ? "text-purple-400" : "text-zinc-500"
+                        active ? "text-ek-violet-light" : "text-ek-dim"
                       )}
                     />
+                    {active && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-ek-lime shadow-[0_0_6px_#D7F15B] flex-shrink-0" />
+                    )}
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -346,9 +352,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#08080A] text-[#F4F4F5] flex">
+    <div className="min-h-screen bg-transparent text-ek-text flex">
       {/* Fixed Desktop Sidebar */}
-      <aside className="hidden lg:block lg:w-60 lg:flex-shrink-0 lg:sticky lg:top-0 lg:h-screen">
+      <aside className="hidden lg:block lg:w-64 lg:flex-shrink-0 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:m-4 glass rounded-3xl overflow-hidden">
         {SidebarContent}
       </aside>
 
@@ -356,16 +362,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70"
+            className="fixed inset-0 bg-black/60"
             onClick={() => setSidebarOpen(false)}
           />
-          <div className="relative z-10 w-64 max-w-[85vw] h-full">{SidebarContent}</div>
+          <div className="relative z-10 w-64 max-w-[85vw] h-[calc(100vh-1rem)] m-2 glass rounded-3xl overflow-hidden">
+            {SidebarContent}
+          </div>
         </div>
       )}
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#1E1E26] bg-[#09090B]/95 px-4 backdrop-blur-sm sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ek-line bg-ek-bg/50 px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"

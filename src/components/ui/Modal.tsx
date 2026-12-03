@@ -32,12 +32,12 @@ export function Modal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4 backdrop-blur-[2px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/60 p-4 backdrop-blur-[2px]"
       onClick={onClose}
     >
       <div
         className={cn(
-          "w-full rounded-lg border border-[#2A2A35] bg-[#111115] shadow-2xl",
+          "glass-strong w-full shadow-2xl",
           maxWidth
         )}
         onClick={(e) => e.stopPropagation()}
