@@ -1,8 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import React, { useMemo, useState } from "react";
 import * as XLSX from "xlsx";
 import {
+  ChevronDown,
   Download,
   FileSpreadsheet,
   Lock,
@@ -16,6 +17,7 @@ import { AppShell } from "@/components/layout/AppShell";
 import { RoleGuard } from "@/components/auth/RoleGuard";
 import { Modal } from "@/components/ui/Modal";
 import { StatusBadge, memberStatusTone } from "@/components/ui/StatusBadge";
+import { PointBreakdown } from "@/components/credits/PointBreakdown";
 import { useElektraStore } from "@/store/useElektraStore";
 import { computeMemberBalance } from "@/lib/ledger";
 import { getRoleLabel, hasPermission, ROLES } from "@/lib/rbac";
@@ -47,6 +49,8 @@ function MembersDirectoryView() {
 
   const [addOpen, setAddOpen] = useState(false);
   const [selectedMember, setSelectedMember] = useState<Member | null>(null);
+  const [expandedId, setExpandedId] = useState<string | null>(null);
+  const visibleColumnCount = 5 + (canViewPII ? 1 : 0) + (canManage ? 1 : 0);
 
   // New Member Form
   const [fullName, setFullName] = useState("");
@@ -279,9 +283,10 @@ function MembersDirectoryView() {
                 const vert = verticals.find((v) => v.id === m.primary_vertical_id);
                 const bal = computeMemberBalance(m.id, transactions);
                 const showPiiRow = canViewPII || m.id === currentMember?.id;
+                const isExpanded = expandedId === m.id;
                 return (
+                  <React.Fragment key={m.id}>
                   <tr
-                    key={m.id}
                     onClick={() => setSelectedMember(m)}
                     className="cursor-pointer hover:bg-elektra-purple/10 transition"
                   >
@@ -306,8 +311,23 @@ function MembersDirectoryView() {
                         <p className="text-[11px] text-zinc-400">{m.phone || "—"}</p>
                       </td>
                     )}
-                    <td className="px-4 py-3 font-mono font-bold text-white">
-                      {bal.totalCredits} SC
+                    <td
+                      className="px-4 py-3 font-mono font-bold text-white"
+                      onClick={(e) => e.stopPropagation()}
+                    >
+                      <button
+                        type="button"
+                        aria-expanded={isExpanded}
+                        onClick={() => setExpandedId(isExpanded ? null : m.id)}
+                        className="inline-flex items-center gap-1.5 rounded-lg px-2 py-1 hover:bg-white/[0.06] transition"
+                      >
+                        <span>{bal.totalCredits} SC</span>
+                        <ChevronDown
+                          className={`h-3.5 w-3.5 text-ek-muted transition-transform duration-150 ${
+                            isExpanded ? "rotate-180" : ""
+                          }`}
+                        />
+                      </button>
                     </td>
                     <td className="px-4 py-3">
                       <StatusBadge label={m.status} tone={memberStatusTone(m.status)} />
@@ -343,6 +363,14 @@ function MembersDirectoryView() {
                       </td>
                     )}
                   </tr>
+                  {isExpanded && (
+                    <tr>
+                      <td colSpan={visibleColumnCount} className="bg-white/[0.03] px-6 py-4">
+                        <PointBreakdown memberId={m.id} open />
+                      </td>
+                    </tr>
+                  )}
+                  </React.Fragment>
                 );
               })}
             </tbody>
