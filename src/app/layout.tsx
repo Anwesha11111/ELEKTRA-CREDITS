@@ -27,9 +27,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className={`dark ${sora.variable} ${inter.variable}`}>
-      <body className="min-h-screen bg-ek-bg font-sans text-ek-text antialiased">
+      <body className="min-h-screen bg-transparent relative font-sans text-ek-text antialiased">
         <div className="aurora" aria-hidden />
-        <Providers>{children}</Providers>
+        <div className="relative z-10">
+          <Providers>{children}</Providers>
+        </div>
       </body>
     </html>
   );

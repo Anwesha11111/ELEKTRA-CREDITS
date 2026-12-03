@@ -124,7 +124,7 @@ function DashboardContent() {
       </div>
 
       {/* Stat Cards */}
-      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
         <div className="elektra-glass rounded-lg p-4">
           <p className="text-xs text-ek-muted">Monthly Credits</p>
           <p className="mt-1.5 text-2xl font-semibold text-white tabular-nums">
@@ -144,17 +144,6 @@ function DashboardContent() {
             {myCompletedCount}
           </p>
           <p className="mt-1 text-[11px] text-ek-dim">Approved submissions</p>
-        </div>
-
-        <div className="elektra-glass rounded-lg p-4">
-          <div className="flex items-center justify-between text-xs text-ek-muted">
-            <span>Pending Tasks</span>
-            <Clock className="h-3.5 w-3.5 text-amber-400" />
-          </div>
-          <p className="mt-1.5 text-2xl font-semibold text-white tabular-nums">
-            {myPendingTasks.length}
-          </p>
-          <p className="mt-1 text-[11px] text-ek-dim">Active assignments</p>
         </div>
 
         <div className="elektra-glass rounded-lg p-4">
