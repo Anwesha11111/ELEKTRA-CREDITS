@@ -274,12 +274,17 @@ export async function GET() {
     const inactivityRow = settingRows?.find((s) => s.key === "inactivity_policy")?.value as
       | { days_threshold?: number }
       | undefined;
+    const awardPolicyRow = settingRows?.find((s) => s.key === "award_policy")?.value as
+      | { founder_approval_threshold?: number }
+      | undefined;
 
     const settings: ClubIdentitySettings = {
       ...SEED_SETTINGS,
       ...(clubIdentityRow || {}),
       inactivityDaysThreshold:
         inactivityRow?.days_threshold ?? SEED_SETTINGS.inactivityDaysThreshold,
+      founderApprovalThreshold:
+        awardPolicyRow?.founder_approval_threshold ?? SEED_SETTINGS.founderApprovalThreshold,
     };
 
     const hasLinkedAuthAccount = rawMembers.some((m) => Boolean(m.auth_user_id));

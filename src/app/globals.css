@@ -3,20 +3,32 @@
 @tailwind utilities;
 
 :root {
-  --elektra-bg: #08080a;
-  --elektra-surface: #101013;
-  --elektra-border: rgba(255, 255, 255, 0.08);
-  --elektra-purple: #6d28d9;
-  --elektra-purple-bright: #7c3aed;
+  --elektra-bg: #0c0918;
+  --elektra-surface: #17132a;
+  --elektra-border: rgba(255, 255, 255, 0.12);
+  --elektra-purple: #8b6cf0;
+  --elektra-purple-bright: #c4b0ff;
+}
+
+html {
+  background-color: #05040a;
 }
 
 html,
 body {
-  background-color: #08080a;
-  color: #f4f4f5;
+  color: #f4f1fb;
   color-scheme: dark;
   font-feature-settings: "cv02", "cv03", "cv04", "cv11";
   -webkit-font-smoothing: antialiased;
+}
+
+body {
+  background-color: transparent;
+}
+
+::selection {
+  background: rgb(139 108 240 / 0.45);
+  color: #f4f1fb;
 }
 
 ::-webkit-scrollbar {
@@ -25,36 +37,175 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #08080a;
+  background: #0c0918;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.14);
+  background: rgb(139 108 240 / 0.35);
   border-radius: 3px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.24);
+  background: rgb(139 108 240 / 0.55);
+}
+
+.aurora {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  background-color: #05040a;
+  background-image:
+    radial-gradient(ellipse 60% 50% at 72% 14%, rgba(108, 75, 214, 0.28), rgba(56, 30, 122, 0.10) 55%, transparent 72%),
+    radial-gradient(ellipse 50% 55% at 14% 48%, rgba(80, 40, 181, 0.18), transparent 70%),
+    radial-gradient(ellipse 46% 40% at 54% 38%, rgba(139, 108, 240, 0.14), transparent 68%),
+    linear-gradient(155deg, #040308 0%, #090613 48%, #050409 100%);
+  pointer-events: none;
+  overflow: hidden;
 }
 
 @layer utilities {
-  .elektra-glass {
-    background-color: #101013;
-    border: 1px solid rgba(255, 255, 255, 0.08);
+  .glass,
+  .elektra-glass,
+  .elektra-glass-hover {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.08), rgb(255 255 255 / 0.025));
+    border: 1px solid rgb(255 255 255 / 0.13);
+    backdrop-filter: blur(36px) saturate(140%);
+    -webkit-backdrop-filter: blur(36px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.24),
+      inset 1px 0 0 rgb(255 255 255 / 0.10),
+      0 18px 42px rgb(4 3 12 / 0.45);
+    border-radius: 20px;
   }
 
   .elektra-glass-hover {
-    background-color: #101013;
-    border: 1px solid rgba(255, 255, 255, 0.08);
-    transition: border-color 150ms ease, background-color 150ms ease;
+    transition: border-color 150ms ease;
   }
 
   .elektra-glass-hover:hover {
-    border-color: rgba(255, 255, 255, 0.16);
-    background-color: #141418;
+    border-color: rgb(255 255 255 / 0.22);
+  }
+
+  .glass-strong {
+    background: linear-gradient(135deg, rgb(255 255 255 / 0.11), rgb(255 255 255 / 0.04));
+    border: 1px solid rgb(255 255 255 / 0.18);
+    backdrop-filter: blur(48px) saturate(140%);
+    -webkit-backdrop-filter: blur(48px) saturate(140%);
+    box-shadow:
+      inset 0 1px 0 rgb(255 255 255 / 0.28),
+      inset 1px 0 0 rgb(255 255 255 / 0.12),
+      0 20px 48px rgb(4 3 12 / 0.50);
+    border-radius: 20px;
+  }
+
+  .ek-btn {
+    background: linear-gradient(#9b7cf6, #7a5ae0);
+    color: #ffffff;
+    font-weight: 600;
+    border: 1px solid rgb(255 255 255 / 0.2);
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgb(122 90 224 / 0.45);
+    transition: filter 150ms ease, opacity 150ms ease;
+  }
+
+  .ek-btn:hover:not(:disabled) {
+    filter: brightness(1.08);
+  }
+
+  .ek-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  .ek-input {
+    background: rgb(12 9 24 / 0.45);
+    border: 1px solid rgb(255 255 255 / 0.14);
+    border-radius: 12px;
+    color: #f4f1fb;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease;
+  }
+
+  .ek-input:focus {
+    border-color: rgb(196 176 255 / 0.55);
+    box-shadow: 0 0 0 3px rgb(139 108 240 / 0.35);
+  }
+
+  .ek-check {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    flex-shrink: 0;
+    border-radius: 6px;
+    border: 1.5px solid rgb(255 255 255 / 0.28);
+    background: transparent;
+    display: inline-grid;
+    place-content: center;
+    cursor: pointer;
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+
+  .ek-check:checked {
+    background-color: #d7f15b;
+    border-color: #d7f15b;
+  }
+
+  .ek-check:checked::before {
+    content: "";
+    width: 10px;
+    height: 6px;
+    border-left: 2px solid #1a1430;
+    border-bottom: 2px solid #1a1430;
+    transform: rotate(-45deg) translate(1px, -1px);
+  }
+
+  .ek-check:indeterminate {
+    background-color: #8b6cf0;
+    border-color: #8b6cf0;
+  }
+
+  .ek-check:indeterminate::before {
+    content: "";
+    width: 10px;
+    height: 2px;
+    background: #ffffff;
+    border-radius: 1px;
+  }
+
+  .ek-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 1.2;
+    background: color-mix(in srgb, currentColor 8%, transparent);
+    border: 1px solid color-mix(in srgb, currentColor 40%, transparent);
   }
 
   .tabular-nums {
     font-variant-numeric: tabular-nums;
+  }
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  .glass,
+  .glass-strong,
+  .elektra-glass,
+  .elektra-glass-hover {
+    background: #17132a;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

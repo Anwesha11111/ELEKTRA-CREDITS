@@ -132,17 +132,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       section: "core",
       visible: true,
     },
-    { href: "/leaderboard", label: "Leaderboards", icon: Trophy, section: "core", visible: true },
-    {
-      href: "/tasks",
-      label: isAdminMode ? "Tasks & Reviews" : "My Tasks",
-      icon: CheckSquare,
-      section: "core",
-      visible: true,
-    },
-    { href: "/projects", label: "Projects", icon: FolderKanban, section: "core", visible: true },
-    { href: "/club", label: "Club Info", icon: Building2, section: "core", visible: true },
-    { href: "/announcements", label: "Announcements", icon: Megaphone, section: "core", visible: true },
+    { href: "/leaderboard", label: "Leaderboard", icon: Trophy, section: "core", visible: true },
     { href: "/profile", label: "Profile & Badges", icon: UserCircle2, section: "core", visible: true },
     {
       href: "/members",
@@ -182,16 +172,16 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   const adminLinks = navItems.filter((i) => i.section === "admin" && i.visible);
 
   const SidebarContent = (
-    <div className="flex h-full flex-col justify-between bg-[#0B0B0F] border-r border-[#1E1E26]">
+    <div className="flex h-full flex-col justify-between bg-transparent border-r border-ek-line">
       <div>
-        <div className="flex items-center justify-between px-4 h-14 border-b border-[#1E1E26]">
+        <div className="flex items-center justify-between px-4 h-14 border-b border-ek-line">
           <Link href="/" onClick={() => setSidebarOpen(false)}>
             <ElektraLogo size="sm" />
           </Link>
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
-            className="lg:hidden rounded-md p-1.5 text-zinc-400 hover:bg-zinc-800 hover:text-white"
+            className="lg:hidden rounded-md p-1.5 text-ek-muted hover:bg-zinc-800 hover:text-white"
           >
             <X className="h-4 w-4" />
           </button>
@@ -199,15 +189,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         {canSeeAdmin && (
           <div className="px-3 pt-3">
-            <div className="grid grid-cols-2 rounded-md bg-[#14141A] p-0.5 border border-[#22222A]">
+            <div className="grid grid-cols-2 rounded-xl bg-white/[0.05] p-0.5 border border-ek-line">
               <button
                 type="button"
                 onClick={() => setActiveViewMode("member")}
                 className={cn(
-                  "rounded-[5px] py-1.5 text-[11px] font-medium transition",
+                  "rounded-[10px] py-1.5 text-[11px] font-medium transition border",
                   activeViewMode === "member"
-                    ? "bg-[#22222B] text-white"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-ek-violet/55 border-ek-violet-light/45 text-ek-text"
+                    : "border-transparent text-ek-muted hover:text-ek-text"
                 )}
               >
                 Member
@@ -216,10 +206,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setActiveViewMode("admin")}
                 className={cn(
-                  "rounded-[5px] py-1.5 text-[11px] font-medium transition",
+                  "rounded-[10px] py-1.5 text-[11px] font-medium transition border",
                   activeViewMode === "admin"
-                    ? "bg-white text-black"
-                    : "text-zinc-400 hover:text-zinc-200"
+                    ? "bg-ek-violet/55 border-ek-violet-light/45 text-ek-text"
+                    : "border-transparent text-ek-muted hover:text-ek-text"
                 )}
               >
                 Admin
@@ -229,11 +219,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         )}
 
         <nav className="mt-3 space-y-0.5 px-2.5">
-          <p className="px-2.5 pb-1 pt-1 text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+          <p className="px-2.5 pb-1 pt-1 text-[10px] font-medium uppercase tracking-wider text-ek-dim">
             Platform
           </p>
           {coreLinks.map((item) => {
-            const Icon = item.icon;
             const active = pathname === item.href;
             return (
               <Link
@@ -241,18 +230,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 href={item.href}
                 onClick={() => setSidebarOpen(false)}
                 className={cn(
-                  "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition",
+                  "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition border",
                   active
-                    ? "bg-[#191624] text-white border-l-2 border-elektra-purple-bright"
-                    : "text-zinc-400 hover:bg-[#14141A] hover:text-zinc-100 border-l-2 border-transparent"
+                    ? "bg-ek-violet/30 border-ek-violet-light/35 text-ek-text"
+                    : "border-transparent text-ek-muted hover:bg-white/[0.06] hover:text-ek-text"
                 )}
               >
-                <Icon
-                  className={cn(
-                    "h-4 w-4 flex-shrink-0",
-                    active ? "text-purple-400" : "text-zinc-500"
-                  )}
-                />
+                {active && (
+                  <span className="h-1.5 w-1.5 rounded-full bg-ek-lime shadow-[0_0_6px_#D7F15B] flex-shrink-0" />
+                )}
                 <span>{item.label}</span>
               </Link>
             );
@@ -260,11 +246,10 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
           {adminLinks.length > 0 && (
             <div className="pt-4">
-              <p className="px-2.5 pb-1 text-[10px] font-medium uppercase tracking-wider text-zinc-500">
+              <p className="px-2.5 pb-1 text-[10px] font-medium uppercase tracking-wider text-ek-dim">
                 Administration
               </p>
               {adminLinks.map((item) => {
-                const Icon = item.icon;
                 const active = pathname === item.href;
                 return (
                   <Link
@@ -272,18 +257,15 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                     href={item.href}
                     onClick={() => setSidebarOpen(false)}
                     className={cn(
-                      "flex items-center gap-2.5 rounded-md px-2.5 py-2 text-[13px] font-medium transition",
+                      "flex items-center gap-2.5 rounded-xl px-3 py-2 text-[13px] font-medium transition border",
                       active
-                        ? "bg-[#191624] text-white border-l-2 border-elektra-purple-bright"
-                        : "text-zinc-400 hover:bg-[#14141A] hover:text-zinc-100 border-l-2 border-transparent"
+                        ? "bg-ek-violet/30 border-ek-violet-light/35 text-ek-text"
+                        : "border-transparent text-ek-muted hover:bg-white/[0.06] hover:text-ek-text"
                     )}
                   >
-                    <Icon
-                      className={cn(
-                        "h-4 w-4 flex-shrink-0",
-                        active ? "text-purple-400" : "text-zinc-500"
-                      )}
-                    />
+                    {active && (
+                      <span className="h-1.5 w-1.5 rounded-full bg-ek-lime shadow-[0_0_6px_#D7F15B] flex-shrink-0" />
+                    )}
                     <span>{item.label}</span>
                   </Link>
                 );
@@ -293,19 +275,19 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </nav>
       </div>
 
-      <div className="border-t border-[#1E1E26] p-3 space-y-2.5">
+      <div className="border-t border-ek-line p-3 space-y-2.5">
         {!supabaseLive && (
-          <div className="rounded-md border border-[#22222A] bg-[#111116] p-2">
-            <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-wider text-zinc-400 mb-1.5">
+          <div className="rounded-md border border-ek-line bg-white/[0.05] p-2">
+            <div className="flex items-center justify-between text-[10px] font-medium uppercase tracking-wider text-ek-muted mb-1.5">
               <span className="flex items-center gap-1">
-                <SlidersHorizontal className="h-3 w-3 text-purple-400" /> Switch Role
+                <SlidersHorizontal className="h-3 w-3 text-ek-violet-light" /> Switch Role
               </span>
               <span className="font-mono">L0{currentMember.role_level}</span>
             </div>
             <select
               value={currentMember.id}
               onChange={(e) => switchDemoUser(e.target.value)}
-              className="w-full rounded border border-[#2A2A35] bg-[#09090B] px-2 py-1 text-[11px] text-zinc-200 focus:border-elektra-purple-bright focus:outline-none"
+              className="w-full rounded border border-ek-line bg-transparent px-2 py-1 text-[11px] text-zinc-200 focus:border-ek-violet-bright focus:outline-none"
             >
               {members.map((m) => (
                 <option key={m.id} value={m.id}>
@@ -318,14 +300,14 @@ export function AppShell({ children }: { children: React.ReactNode }) {
 
         <div className="flex items-center justify-between rounded-md px-2 py-1.5">
           <div className="flex items-center gap-2.5 min-w-0">
-            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-elektra-purple/20 border border-elektra-purple/40 text-xs font-semibold text-purple-200">
+            <div className="flex h-8 w-8 flex-shrink-0 items-center justify-center rounded-md bg-ek-violet/20 border border-ek-violet/40 text-xs font-semibold text-ek-violet-light">
               {getInitials(currentMember.full_name)}
             </div>
             <div className="min-w-0">
               <p className="truncate text-xs font-medium text-white">
                 {currentMember.full_name}
               </p>
-              <p className="truncate text-[11px] text-zinc-500">
+              <p className="truncate text-[11px] text-ek-dim">
                 {getRoleLabel(currentMember.role_slug)}
               </p>
             </div>
@@ -336,7 +318,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 type="button"
                 onClick={() => setPwModalOpen(true)}
                 title="Change password"
-                className="rounded-md p-1.5 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 transition"
+                className="rounded-md p-1.5 text-ek-dim hover:bg-zinc-800 hover:text-zinc-200 transition"
               >
                 <KeyRound className="h-3.5 w-3.5" />
               </button>
@@ -345,7 +327,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               type="button"
               onClick={logout}
               title="Sign out"
-              className="rounded-md p-1.5 text-zinc-500 hover:bg-zinc-800 hover:text-zinc-200 transition"
+              className="rounded-md p-1.5 text-ek-dim hover:bg-zinc-800 hover:text-zinc-200 transition"
             >
               <LogOut className="h-3.5 w-3.5" />
             </button>
@@ -356,9 +338,9 @@ export function AppShell({ children }: { children: React.ReactNode }) {
   );
 
   return (
-    <div className="min-h-screen bg-[#08080A] text-[#F4F4F5] flex">
+    <div className="min-h-screen bg-transparent text-ek-text flex">
       {/* Fixed Desktop Sidebar */}
-      <aside className="hidden lg:block lg:w-60 lg:flex-shrink-0 lg:sticky lg:top-0 lg:h-screen">
+      <aside className="hidden lg:block lg:w-64 lg:flex-shrink-0 lg:sticky lg:top-4 lg:h-[calc(100vh-2rem)] lg:m-4 glass rounded-3xl overflow-hidden">
         {SidebarContent}
       </aside>
 
@@ -366,26 +348,28 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       {sidebarOpen && (
         <div className="fixed inset-0 z-50 flex lg:hidden">
           <div
-            className="fixed inset-0 bg-black/70"
+            className="fixed inset-0 bg-black/60"
             onClick={() => setSidebarOpen(false)}
           />
-          <div className="relative z-10 w-64 max-w-[85vw] h-full">{SidebarContent}</div>
+          <div className="relative z-10 w-64 max-w-[85vw] h-[calc(100vh-1rem)] m-2 glass rounded-3xl overflow-hidden">
+            {SidebarContent}
+          </div>
         </div>
       )}
 
       {/* Main Content */}
       <div className="flex-1 flex flex-col min-w-0">
-        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#1E1E26] bg-[#09090B]/95 px-4 backdrop-blur-sm sm:px-6">
+        <header className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-ek-line/60 bg-transparent px-4 backdrop-blur-md sm:px-6">
           <div className="flex items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
-              className="rounded-md border border-[#22222A] bg-[#111115] p-1.5 text-zinc-200 hover:bg-zinc-800 lg:hidden"
+              className="rounded-md border border-ek-line bg-white/[0.05] p-1.5 text-zinc-200 hover:bg-zinc-800 lg:hidden"
               aria-label="Open navigation"
             >
               <Menu className="h-4 w-4" />
             </button>
-            <div className="hidden sm:flex items-center gap-2.5 text-xs text-zinc-400">
+            <div className="hidden sm:flex items-center gap-2.5 text-xs text-ek-muted">
               <StatusBadge
                 label={
                   supabaseLive
@@ -398,7 +382,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                 dot
               />
               <span className="text-zinc-600">/</span>
-              <span className="font-mono text-[11px] text-zinc-400">
+              <span className="font-mono text-[11px] text-ek-muted">
                 {currentMember.member_code}
               </span>
               <span className="text-zinc-600">·</span>
@@ -409,45 +393,45 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           <div className="flex items-center gap-2.5">
             <Link
               href="/credits"
-              className="flex items-center gap-2 rounded-md border border-[#262630] bg-[#111115] px-3 py-1.5 text-xs font-medium text-white hover:border-elektra-purple/60 transition tabular-nums"
+              className="flex items-center gap-2 rounded-md border border-ek-line bg-white/[0.05] px-3 py-1.5 text-xs font-medium text-white hover:border-ek-violet/60 transition tabular-nums"
             >
-              <span className="h-1.5 w-1.5 rounded-full bg-elektra-purple-bright" />
+              <span className="h-1.5 w-1.5 rounded-full bg-ek-violet-bright" />
               <span className="font-mono font-semibold">{myBalance.totalCredits}</span>
-              <span className="text-zinc-400">SC</span>
+              <span className="text-ek-muted">SC</span>
             </Link>
 
             <div className="relative">
               <button
                 type="button"
                 onClick={() => setNotifOpen((v) => !v)}
-                className="relative rounded-md border border-[#262630] bg-[#111115] p-2 text-zinc-400 hover:text-white hover:border-[#353542] transition"
+                className="relative rounded-md border border-ek-line bg-white/[0.05] p-2 text-ek-muted hover:text-white hover:border-ek-line-strong transition"
                 aria-label="Notifications"
               >
                 <Bell className="h-4 w-4" />
                 {unreadCount > 0 && (
-                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-elektra-purple-bright px-1 text-[10px] font-semibold text-white">
+                  <span className="absolute -right-1 -top-1 flex h-4 min-w-[16px] items-center justify-center rounded-full bg-ek-violet-bright px-1 text-[10px] font-semibold text-white">
                     {unreadCount}
                   </span>
                 )}
               </button>
 
               {notifOpen && (
-                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-lg border border-[#2A2A35] bg-[#111115] shadow-2xl z-50 overflow-hidden">
-                  <div className="flex items-center justify-between border-b border-[#22222A] px-4 py-2.5">
+                <div className="absolute right-0 mt-2 w-80 sm:w-96 rounded-lg border border-ek-line bg-white/[0.05] shadow-2xl z-50 overflow-hidden">
+                  <div className="flex items-center justify-between border-b border-ek-line px-4 py-2.5">
                     <span className="text-xs font-medium text-white">
                       Notifications ({unreadCount})
                     </span>
                     <button
                       type="button"
                       onClick={() => markAllNotificationsRead()}
-                      className="flex items-center gap-1 text-[11px] text-purple-400 hover:text-purple-300"
+                      className="flex items-center gap-1 text-[11px] text-ek-violet-light hover:text-ek-violet-light"
                     >
                       <CheckCheck className="h-3.5 w-3.5" /> Mark all read
                     </button>
                   </div>
                   <div className="max-h-80 overflow-y-auto divide-y divide-[#1E1E26]">
                     {myNotifs.length === 0 ? (
-                      <div className="px-4 py-8 text-center text-xs text-zinc-500">
+                      <div className="px-4 py-8 text-center text-xs text-ek-dim">
                         No notifications.
                       </div>
                     ) : (
@@ -459,18 +443,18 @@ export function AppShell({ children }: { children: React.ReactNode }) {
                             setNotifOpen(false);
                           }}
                           className={cn(
-                            "cursor-pointer px-4 py-3 transition hover:bg-[#16161D]",
-                            !n.is_read && "bg-elektra-purple/10"
+                            "cursor-pointer px-4 py-3 transition hover:bg-white/[0.08]",
+                            !n.is_read && "bg-ek-violet/10"
                           )}
                         >
                           <div className="flex items-start justify-between gap-2">
                             <p className="text-xs font-medium text-white">{n.title}</p>
                             {!n.is_read && (
-                              <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-elektra-purple-bright" />
+                              <span className="mt-1 h-1.5 w-1.5 flex-shrink-0 rounded-full bg-ek-violet-bright" />
                             )}
                           </div>
-                          <p className="mt-1 text-xs text-zinc-400">{n.message}</p>
-                          <p className="mt-1 text-[10px] text-zinc-500">
+                          <p className="mt-1 text-xs text-ek-muted">{n.message}</p>
+                          <p className="mt-1 text-[10px] text-ek-dim">
                             {formatDateTime(n.created_at)}
                           </p>
                         </div>
@@ -520,25 +504,25 @@ export function AppShell({ children }: { children: React.ReactNode }) {
       >
         <form onSubmit={handlePasswordChange} className="space-y-3.5 text-xs">
           <div>
-            <label className="block text-zinc-400 mb-1">New Password (min 8 chars)</label>
+            <label className="block text-ek-muted mb-1">New Password (min 8 chars)</label>
             <input
               required
               minLength={8}
               type="password"
               value={newPassword}
               onChange={(e) => setNewPassword(e.target.value)}
-              className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white"
+              className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-white"
             />
           </div>
           <div>
-            <label className="block text-zinc-400 mb-1">Confirm New Password</label>
+            <label className="block text-ek-muted mb-1">Confirm New Password</label>
             <input
               required
               minLength={8}
               type="password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
-              className="w-full rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-white"
+              className="w-full rounded-md border border-ek-line bg-transparent px-3 py-2 text-white"
             />
           </div>
           <div className="flex justify-end gap-2 pt-2">
@@ -546,7 +530,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               <button
                 type="button"
                 onClick={() => setPwModalOpen(false)}
-                className="rounded-md border border-[#2A2A35] px-4 py-2 text-zinc-400"
+                className="rounded-md border border-ek-line px-4 py-2 text-ek-muted"
               >
                 Cancel
               </button>
@@ -554,7 +538,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
             <button
               type="submit"
               disabled={savingPassword}
-              className="rounded-md bg-elektra-purple hover:bg-elektra-purple-bright px-4 py-2 font-medium text-white disabled:opacity-60"
+              className="rounded-md bg-ek-violet hover:bg-ek-violet-bright px-4 py-2 font-medium text-white disabled:opacity-60"
             >
               {savingPassword ? "Updating..." : "Update Password"}
             </button>

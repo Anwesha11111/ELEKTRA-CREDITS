@@ -5,10 +5,10 @@ import { cn } from "@/lib/utils";
 export type StatusTone = "green" | "amber" | "red" | "purple" | "neutral";
 
 const TONE_MAP: Record<StatusTone, string> = {
-  green: "bg-emerald-500/10 text-emerald-400 border-emerald-500/20",
+  green: "bg-emerald-500/10 text-ek-lime border-emerald-500/20",
   amber: "bg-amber-500/10 text-amber-400 border-amber-500/20",
   red: "bg-red-500/10 text-red-400 border-red-500/20",
-  purple: "bg-purple-500/10 text-purple-300 border-purple-500/20",
+  purple: "bg-ek-violet/10 text-ek-violet-light border-ek-violet/20",
   neutral: "bg-white/[0.04] text-zinc-300 border-white/[0.08]",
 };
 
@@ -16,7 +16,7 @@ const DOT_MAP: Record<StatusTone, string> = {
   green: "bg-emerald-400",
   amber: "bg-amber-400",
   red: "bg-red-400",
-  purple: "bg-purple-400",
+  purple: "bg-ek-violet",
   neutral: "bg-zinc-400",
 };
 

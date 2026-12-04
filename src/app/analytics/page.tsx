@@ -258,10 +258,10 @@ function AnalyticsView() {
       <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
         <div>
           <h1 className="text-xl font-medium tracking-[-0.02em] text-white flex items-center gap-2">
-            <BarChart3 className="h-6 w-6 text-purple-400" />
+            <BarChart3 className="h-6 w-6 text-ek-violet-light" />
             Founder Analytics & Report Exports
           </h1>
-          <p className="text-sm text-zinc-400">
+          <p className="text-sm text-ek-muted">
             Vertical performance, admin credit distribution, activity fairness insights, and 10 exportable reports.
           </p>
         </div>
@@ -277,7 +277,7 @@ function AnalyticsView() {
           <h2 className="text-sm font-semibold text-white mb-1">
             Vertical-wise Skill Credits Distribution
           </h2>
-          <p className="text-xs text-zinc-400 mb-4">
+          <p className="text-xs text-ek-muted mb-4">
             Total approved Skill Credits accumulated across each specialist vertical
           </p>
           <div className="h-64 w-full">
@@ -305,7 +305,7 @@ function AnalyticsView() {
           <h2 className="text-sm font-semibold text-white mb-1">
             Task Completion Pipeline
           </h2>
-          <p className="text-xs text-zinc-400 mb-2">Breakdown across all active tasks</p>
+          <p className="text-xs text-ek-muted mb-2">Breakdown across all active tasks</p>
           <div className="h-56 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <PieChart>
@@ -339,12 +339,12 @@ function AnalyticsView() {
       {/* Fairness Insight: Low Credit Volume vs Actual Inactivity */}
       <div className="elektra-glass rounded-lg p-5 space-y-3">
         <div className="flex items-start gap-2.5">
-          <Info className="h-5 w-5 text-purple-400 flex-shrink-0 mt-0.5" />
+          <Info className="h-5 w-5 text-ek-violet-light flex-shrink-0 mt-0.5" />
           <div>
             <h2 className="text-sm font-semibold text-white">
               Fairness Insight: Separating Deep Work from Inactivity
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-ek-muted">
               A student tackling difficult hardware/research tasks may have fewer credits than someone completing many small tasks.
             </p>
           </div>
@@ -357,12 +357,12 @@ function AnalyticsView() {
               </p>
               <StatusBadge label="Active Contributor" tone="green" />
             </div>
-            <p className="text-[11px] text-zinc-400">
+            <p className="text-[11px] text-ek-muted">
               Recently active in tasks/projects; may be working on long-cycle R&D deliverables.
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {lowCreditButActive.map((m) => (
-                <span key={m.id} className="rounded-lg bg-[#0B0B0F] px-2.5 py-1 text-[11px] text-white">
+                <span key={m.id} className="rounded-lg bg-transparent px-2.5 py-1 text-[11px] text-white">
                   {m.full_name} ({computeMemberBalance(m.id, transactions).totalCredits} SC)
                 </span>
               ))}
@@ -376,12 +376,12 @@ function AnalyticsView() {
               </p>
               <StatusBadge label="Mentor Check-in" tone="amber" />
             </div>
-            <p className="text-[11px] text-zinc-400">
+            <p className="text-[11px] text-ek-muted">
               Recommended for coordinator check-in — never auto-penalised.
             </p>
             <div className="flex flex-wrap gap-1.5 pt-1">
               {trulyInactive.map((m) => (
-                <span key={m.id} className="rounded-lg bg-[#0B0B0F] px-2.5 py-1 text-[11px] text-amber-200">
+                <span key={m.id} className="rounded-lg bg-transparent px-2.5 py-1 text-[11px] text-amber-200">
                   {m.full_name} (last {formatDate(m.last_active_at)})
                 </span>
               ))}
@@ -397,14 +397,14 @@ function AnalyticsView() {
             <h2 className="text-base font-semibold text-white">
               Report Generation & Data Export
             </h2>
-            <p className="text-xs text-zinc-400">
+            <p className="text-xs text-ek-muted">
               Export any of the 10 standard Team Elektra reports as CSV, Excel (XLSX), or PDF.
             </p>
           </div>
           <select
             value={selectedVertical}
             onChange={(e) => setSelectedVertical(e.target.value)}
-            className="rounded-md border border-[#2A2A35] bg-[#09090B] px-3 py-2 text-xs text-white"
+            className="rounded-md border border-ek-line bg-transparent px-3 py-2 text-xs text-white"
           >
             {verticals.map((v) => (
               <option key={v.id} value={v.id}>
@@ -418,31 +418,31 @@ function AnalyticsView() {
           {REPORT_CATALOG.map((rep) => (
             <div
               key={rep.key}
-              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md border border-[#22222A] bg-[#0B0B0F] p-3.5"
+              className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-md border border-ek-line bg-transparent p-3.5"
             >
               <div>
                 <p className="text-xs font-semibold text-white">{rep.title}</p>
-                <p className="text-[11px] text-zinc-400">{rep.desc}</p>
+                <p className="text-[11px] text-ek-muted">{rep.desc}</p>
               </div>
               <div className="flex items-center gap-1.5 flex-shrink-0">
                 <button
                   type="button"
                   onClick={() => exportReport(rep.key, rep.title, "csv")}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#2A2A35] bg-white/5 px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-white/10"
+                  className="inline-flex items-center gap-1 rounded-lg border border-ek-line bg-white/5 px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-white/10"
                 >
                   <Download className="h-3 w-3" /> CSV
                 </button>
                 <button
                   type="button"
                   onClick={() => exportReport(rep.key, rep.title, "xlsx")}
-                  className="inline-flex items-center gap-1 rounded-lg border border-elektra-purple/40 bg-elektra-purple/20 px-2.5 py-1.5 text-[11px] font-medium text-purple-200 hover:bg-elektra-purple/35"
+                  className="inline-flex items-center gap-1 rounded-lg border border-ek-violet/40 bg-ek-violet/20 px-2.5 py-1.5 text-[11px] font-medium text-ek-violet-light hover:bg-ek-violet/35"
                 >
                   <FileSpreadsheet className="h-3 w-3" /> XLSX
                 </button>
                 <button
                   type="button"
                   onClick={() => exportReport(rep.key, rep.title, "pdf")}
-                  className="inline-flex items-center gap-1 rounded-lg border border-[#2A2A35] bg-white/5 px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-white/10"
+                  className="inline-flex items-center gap-1 rounded-lg border border-ek-line bg-white/5 px-2.5 py-1.5 text-[11px] font-medium text-white hover:bg-white/10"
                 >
                   <FileText className="h-3 w-3" /> PDF
                 </button>

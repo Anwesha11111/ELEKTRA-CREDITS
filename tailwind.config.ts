@@ -10,6 +10,21 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        ek: {
+          bg: "#0C0918",
+          surface: "#17132A",
+          "surface-2": "#1F1936",
+          line: "rgb(255 255 255 / 0.12)",
+          "line-strong": "rgb(255 255 255 / 0.22)",
+          text: "#F4F1FB",
+          muted: "#B7AED0",
+          dim: "#8E85AA",
+          violet: "#8B6CF0",
+          "violet-light": "#C4B0FF",
+          lime: "#D7F15B",
+          red: "#FF8F8F",
+          amber: "#F2C27B",
+        },
         elektra: {
           black: "#000000",
           bg: "#09090B",
@@ -31,8 +46,8 @@ const config: Config = {
         },
       },
       fontFamily: {
-        sans: ["Inter", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
-        display: ["Space Grotesk", "Inter", "system-ui", "sans-serif"],
+        sans: ["var(--font-sans)", "Inter", "system-ui", "sans-serif"],
+        display: ["var(--font-display)", "Sora", "system-ui", "sans-serif"],
         mono: ["JetBrains Mono", "ui-monospace", "SFMono-Regular", "monospace"],
       },
     },

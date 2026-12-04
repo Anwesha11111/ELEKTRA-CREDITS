@@ -31,7 +31,7 @@ export function RoleGuard({
         </div>
         <div className="space-y-1">
           <h1 className="text-lg font-medium text-white">Access restricted</h1>
-          <p className="text-xs text-zinc-400">
+          <p className="text-xs text-ek-muted">
             This page is reserved for Team Elektra administrators. Standard members can view their
             activity points, assigned tasks, leaderboards, and profile.
           </p>

@@ -227,4 +227,5 @@ export interface ClubIdentitySettings {
   contactEmail: string;
   socialLinks: { label: string; url: string }[];
   inactivityDaysThreshold: number;
+  founderApprovalThreshold: number;
 }

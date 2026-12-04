@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { createAdminSupabaseClient, requirePermission } from "@/lib/supabase/admin";
+import { resolveAwardStatus, validateBulkAward } from "@/lib/credits";
 
 async function syncAutoBadges(admin: ReturnType<typeof createAdminSupabaseClient>, memberId: string) {
   const [{ data: balRow }, { data: txCountRows }, { data: achs }, { data: existing }] =
@@ -85,6 +86,100 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ ok: true });
     }
 
+    if (body.action === "bulk_award") {
+      const auth = await requirePermission("credits.award");
+      if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
+
+      const check = validateBulkAward(
+        {
+          memberIds: Array.isArray(body.memberIds) ? body.memberIds : [],
+          amount: Number(body.amount),
+          reason: String(body.reason ?? ""),
+        },
+        auth.actor.id
+      );
+      if (!check.ok) {
+        return NextResponse.json({ error: check.error }, { status: 400 });
+      }
+
+      const { data: targetMembers, error: memErr } = await admin
+        .from("members")
+        .select("id, primary_vertical_id, status")
+        .in("id", check.memberIds);
+
+      if (memErr) {
+        return NextResponse.json({ error: memErr.message }, { status: 400 });
+      }
+      const memberMap = new Map(
+        (targetMembers || []).map((m) => [m.id, m])
+      );
+      const allValid = check.memberIds.every((id) => {
+        const m = memberMap.get(id);
+        return Boolean(m && m.status === "active");
+      });
+      if (!allValid) {
+        return NextResponse.json(
+          { error: "One or more selected members cannot receive credits." },
+          { status: 400 }
+        );
+      }
+
+      const { data: policyRow } = await admin
+        .from("app_settings")
+        .select("value")
+        .eq("key", "award_policy")
+        .single();
+      const threshold = Number(
+        (policyRow?.value as { founder_approval_threshold?: number } | null)
+          ?.founder_approval_threshold ?? 50
+      );
+      const txStatus = resolveAwardStatus(
+        check.amount,
+        auth.actor.role_level,
+        threshold
+      );
+
+      const txRows = check.memberIds.map((id) => ({
+        member_id: id,
+        vertical_id: memberMap.get(id)?.primary_vertical_id ?? null,
+        category_id: null,
+        project_id: null,
+        task_id: null,
+        amount: check.amount,
+        tx_type: "award" as const,
+        status: txStatus,
+        reason: check.reason,
+        evidence_url: null,
+        awarded_by: auth.actor.id,
+      }));
+
+      const { error: txErr } = await admin.from("credit_transactions").insert(txRows);
+      if (txErr) return NextResponse.json({ error: txErr.message }, { status: 400 });
+
+      const notifTitle =
+        txStatus === "approved"
+          ? `+${check.amount} SC Awarded`
+          : `+${check.amount} SC Pending Founder Approval`;
+      const notifRows = check.memberIds.map((id) => ({
+        member_id: id,
+        event_type: "credits_awarded",
+        title: notifTitle,
+        message: `${auth.actor.full_name}: ${check.reason}`,
+        link: "/credits",
+      }));
+      await admin.from("notifications").insert(notifRows);
+
+      if (txStatus === "approved") {
+        await Promise.all(check.memberIds.map((id) => syncAutoBadges(admin, id)));
+      }
+
+      return NextResponse.json({
+        ok: true,
+        count: check.memberIds.length,
+        status: txStatus,
+      });
+    }
+
     // Default: Award credits
     const auth = await requirePermission("credits.award");
     if (!auth.ok) return NextResponse.json({ error: auth.error }, { status: auth.status });
@@ -95,24 +190,24 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    let needsFounderApproval = false;
-    if (body.categoryId && auth.actor.role_level > 1) {
-      const { data: cat } = await admin
-        .from("credit_categories")
-        .select("requires_founder_approval")
-        .eq("id", body.categoryId)
-        .single();
-      needsFounderApproval = Boolean(cat?.requires_founder_approval);
-    }
-
-    const txStatus = needsFounderApproval ? "pending_approval" : "approved";
+    const roundedAmount = Math.round(Number(body.amount || 0));
+    const { data: policyRow } = await admin
+      .from("app_settings")
+      .select("value")
+      .eq("key", "award_policy")
+      .single();
+    const threshold = Number(
+      (policyRow?.value as { founder_approval_threshold?: number } | null)
+        ?.founder_approval_threshold ?? 50
+    );
+    const txStatus = resolveAwardStatus(roundedAmount, auth.actor.role_level, threshold);
     const { error } = await admin.from("credit_transactions").insert({
       member_id: body.memberId,
       vertical_id: body.verticalId || null,
       category_id: body.categoryId || null,
       project_id: body.projectId || null,
       task_id: body.taskId || null,
-      amount: Math.round(Number(body.amount || 0)),
+      amount: roundedAmount,
       tx_type: "award",
       status: txStatus,
       reason: String(body.reason || "").trim(),

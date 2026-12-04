@@ -170,6 +170,14 @@ export async function POST(req: NextRequest) {
           updated_at: new Date().toISOString(),
         });
       }
+      if (typeof body.patch?.founderApprovalThreshold === "number") {
+        await admin.from("app_settings").upsert({
+          key: "award_policy",
+          value: { founder_approval_threshold: body.patch.founderApprovalThreshold },
+          updated_by: ctx.member.id,
+          updated_at: new Date().toISOString(),
+        });
+      }
       return NextResponse.json({ ok: true });
     }
 

@@ -3,6 +3,14 @@ import path from "path";
 
 const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(__dirname),
+  async redirects() {
+    return [
+      { source: "/tasks", destination: "/", permanent: false },
+      { source: "/projects", destination: "/", permanent: false },
+      { source: "/club", destination: "/", permanent: false },
+      { source: "/announcements", destination: "/", permanent: false },
+    ];
+  },
   images: {
     remotePatterns: [
       {

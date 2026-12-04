@@ -34,7 +34,7 @@ export function ElektraLogo({
             <span className="text-[13px] font-semibold tracking-tight text-white">
               Elektra
             </span>
-            <span className="text-[11px] font-medium text-zinc-500">Credits</span>
+            <span className="text-[11px] font-medium text-ek-dim">Credits</span>
           </div>
         </div>
       )}
